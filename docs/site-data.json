@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-25T10:12:42.277093+00:00",
-  "total": 1457,
+  "generated": "2026-11-29T16:33:26.962821+00:00",
+  "total": 1464,
   "categories": [
     {
       "name": "cybersecurity",
@@ -8,7 +8,7 @@
     },
     {
       "name": "content",
-      "count": 109
+      "count": 116
     },
     {
       "name": "development",
@@ -904,6 +904,10 @@
     {
       "name": "ast-architectural-guard",
       "category": "development"
+    },
+    {
+      "name": "audio-reactive-animation",
+      "category": "content"
     },
     {
       "name": "audit",
@@ -2562,6 +2566,10 @@
       "category": "productivity"
     },
     {
+      "name": "font-forensics",
+      "category": "content"
+    },
+    {
       "name": "free-cloud-infrastructure",
       "category": "devops"
     },
@@ -3938,6 +3946,10 @@
       "category": "cybersecurity"
     },
     {
+      "name": "manim-math-animation",
+      "category": "content"
+    },
+    {
       "name": "mapping-mitre-attack-techniques",
       "category": "cybersecurity"
     },
@@ -5054,6 +5066,10 @@
       "category": "core"
     },
     {
+      "name": "prompt-library-curator",
+      "category": "content"
+    },
+    {
       "name": "public-speaking",
       "category": "mindset"
     },
@@ -5068,6 +5084,10 @@
     {
       "name": "query-optimizer",
       "category": "development"
+    },
+    {
+      "name": "r3f-scene-stack",
+      "category": "content"
     },
     {
       "name": "rabbitmq-patterns",
@@ -5402,6 +5422,10 @@
       "category": "sales"
     },
     {
+      "name": "short-form-hook-lab",
+      "category": "content"
+    },
+    {
       "name": "skill-builder",
       "category": "core"
     },
@@ -5452,6 +5476,10 @@
     {
       "name": "social-media-upload",
       "category": "marketing"
+    },
+    {
+      "name": "social-post-audit",
+      "category": "content"
     },
     {
       "name": "spark-processing",
