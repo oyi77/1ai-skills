@@ -1,10 +1,10 @@
 {
-  "total_skills": 1463,
+  "total_skills": 1464,
   "category_count": 20,
   "categories": {
     "agents": 16,
     "automation": 21,
-    "content": 115,
+    "content": 116,
     "core": 53,
     "corporate": 14,
     "cybersecurity": 810,
@@ -3070,6 +3070,34 @@
       "subdomain": "slides",
       "roles": [
         "content-creator"
+      ],
+      "type": "content"
+    },
+    {
+      "name": "social-post-audit",
+      "category": "content",
+      "description": "Use when auditing your own already-published social posts to find what actually worked — compute outlier multiple vs your own median, hold-at-3s, sends/reach, non-follower reach, and follows/reach; separate hook problems from profile problems. Use when asked \"what's working on my account\", \"why did this flop\", \"read my insights\", \"audit my content\".",
+      "domain": "content",
+      "tags": [
+        "analytics",
+        "audit",
+        "instagram",
+        "tiktok",
+        "short-form",
+        "hooks"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "social-media",
+      "roles": [
+        "content-creator"
+      ],
+      "triggers": [
+        "audit my content",
+        "what's working on my account",
+        "why did this flop",
+        "read my insights",
+        "post mortem"
       ],
       "type": "content"
     },
@@ -28206,20 +28234,28 @@
     {
       "name": "influencer-outreach",
       "category": "marketing",
-      "description": "Use when influencer and creator partnership management — discovery, outreach, negotiation, campaign tracking. Use when running influencer marketing campaigns.",
+      "description": "Use when running influencer and creator campaigns end-to-end — discovery, vetting, outreach, negotiation, brief, tracking — across Instagram, TikTok, YouTube, LinkedIn, and other public platforms. Use when relevant to launch, UGC, affiliate, or sponsorship work.",
       "domain": "marketing",
       "tags": [
-        "growth",
         "influencer",
         "marketing",
         "outreach",
-        "seo"
+        "creator",
+        "partnership",
+        "growth"
       ],
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "oyi77",
       "subdomain": "marketing",
       "roles": [
         "growth-marketer"
+      ],
+      "triggers": [
+        "influencer outreach",
+        "find creators",
+        "creator campaign",
+        "UGC campaign",
+        "sponsorship outreach"
       ],
       "type": "marketing"
     },
@@ -31945,7 +31981,7 @@
     {
       "name": "social-intelligence",
       "category": "research",
-      "description": "Use when cross-platform social media intelligence gathering using Agent Reach. Research trends, sentiment, competitive intel, and user insights from Twitter, Reddit, YouTube, XiaoHongShu across 35+ platforms. Use when researching social proof, market sentiment, viral content patterns, or competitive positioning.",
+      "description": "Use when cross-platform social media intelligence gathering — research trends, sentiment, competitive intel, and user insights from Twitter, Reddit, YouTube, XiaoHongShu across 35+ platforms. Use when researching social proof, market sentiment, viral content patterns, or competitive positioning.",
       "domain": "research",
       "tags": [
         "social-media",
@@ -31955,11 +31991,18 @@
         "trend-monitoring",
         "agent-reach"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "oyi77",
       "subdomain": "research",
       "roles": [
         "research-analyst"
+      ],
+      "triggers": [
+        "social intelligence",
+        "cross-platform social",
+        "competitive intel",
+        "trend monitoring",
+        "sentiment analysis"
       ],
       "type": "research"
     },

@@ -119,8 +119,6 @@ console.table(metrics);
 
 ### 4. Implement Drawdown Controls
 
-Monitor and control drawdown across the portfolio:
-
 ```typescript
 const maxDrawdownPercent = 0.10; // 10%
 const currentDrawdown = calculateDrawdown();
@@ -155,6 +153,18 @@ const dailyRiskReport = {
 
 await notion.createPage("Risk Report", dailyRiskReport);
 ```
+
+### 6. Order-Gate Invariants (loss control)
+
+Absorbed from a reviewed day-trading pack — rules deeper than generic "approved: true" checks:
+
+- **Exits are never blocked by day/exposure limits.** An order that only reduces a position is checked for format, asset type, and short-sale validity; daily loss, trade count, window, position cap, and duplicates become warnings for exits. Getting out must always be possible.
+- **Measure risk from a fresh price.** For a market entry, use the higher of the plan's entry and a quote under 15 minutes old; stale prices are flagged, never silently trusted. A plan written at 10:15 cannot understate risk at 10:55 after the price ran up.
+- **Batch orders simulate fills in file order.** A batch that is fine per order but breaches a daily limit together is blocked.
+- **Verdicts are per exact order, time-stamped.** Fingerprint symbol, side, qty, stop, target, type; any edit invalidates the verdict, and yesterday's PASS never counts. PASS means "allowed to be shown to the user" — not a recommendation, not user consent.
+- **Wall-clock discipline.** Market windows compute New York time (DST, weekends, NYSE holidays, early closes) — never the machine's local zone.
+- **Count planned loss, not outcome.** Daily loss sums each entry's max loss at the stop, win or lose.
+- **Never loosen a limit to make a trade pass.** Reduce size, revisit the plan with a fresh check, wait for the window, or skip — the agent never edits the user's limits.
 
 ## When NOT to Use
 

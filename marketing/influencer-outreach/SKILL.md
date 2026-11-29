@@ -1,138 +1,108 @@
 ---
 name: influencer-outreach
-description: Use when influencer and creator partnership management — discovery, outreach,
-  negotiation, campaign tracking. Use when running influencer marketing campaigns.
+description: Use when running influencer and creator campaigns end-to-end — discovery, vetting, outreach, negotiation, brief, tracking — across Instagram, TikTok, YouTube, LinkedIn, and other public platforms. Use when relevant to launch, UGC, affiliate, or sponsorship work.
 domain: marketing
+category: marketing
 author: oyi77
 license: Apache-2.0
 subdomain: marketing
 tags:
-- growth
 - influencer
 - marketing
 - outreach
-- seo
-version: 1.0.0
-category: marketing
+- creator
+- partnership
+- growth
+version: 2.0.0
+triggers:
+- "influencer outreach"
+- "find creators"
+- "creator campaign"
+- "UGC campaign"
+- "sponsorship outreach"
 ---
 
-
-
+# Influencer Outreach Skill
 
 ## Overview
 
-Influencer and creator partnership management — discovery, outreach, negotiation, campaign tracking. Use when running influencer marketing campaigns.
-
-## Capabilities
-
-- Influencer discovery tools
-- Outreach template design
-- Rate negotiation
-- Content guideline creation
-- ROI tracking and UGC repurposing
+Develop and manage influencer/creator partnerships. Discovery, vetting, outreach, negotiation, tracking. For **campaign execution** (delivery, whitelisting, paid amplification) pair with `marketing/paid-ads` and `content/multi-platform-distribution`.
 
 ## When to Use
 
 **Trigger phrases:**
 - "influencer outreach"
-- "Building marketing campaigns and funnels"
-- "Optimizing conversion and retention"
-- "Scaling acquisition channels"
+- "find creators"
+- "creator campaign"
+- "UGC campaign"
+- "sponsorship outreach"
 
+**Use cases:**
+- Building prospect lists for a niche
+- Planning UGC, affiliate, seeding, or sponsored content
+- Managing creator communication
+- Vetting audience fit and engagement quality
 
-- Building marketing campaigns and funnels
-- Optimizing conversion and retention
-- Scaling acquisition channels
+**When NOT to use:**
+- Finding one-off collaborators for a single post (use personal DMs instead)
+- B2B account-based selling (use cold email / sales skills)
+- Platform analytics alone without outreach intent
 
-## Common Patterns
+## Core Workflows
 
-1. Test with small budgets before scaling
-2. Track attribution and ROI religiously
-3. A/B test everything — headlines, CTAs, offers
+### 1. Discovery
+Build candidate list from public profile/search endpoints (e.g. `scrapecreators-api`: `/v1/instagram/profile`, TikTok search users, YouTube channel details). Variables: niche keywords, region, platform, size band, content fit.
 
-## How to Use
+### 2. Vet & Score
+Score each creator 1-5 on:
+- **Niche fit** — content clearly matches category
+- **Audience fit** — country/language match when public data supports it
+- **Reach** — followers + recent views (not the only signal)
+- **Engagement quality** — comments look real and on-topic
+- **Brand safety** — controversy, mismatch, off-brand history
+- **Contactability** — public business contact/profile links only
 
-1. Define campaign objective and target KPIs
-2. Set up tracking and attribution (UTMs, pixels, events)
-3. Create campaign assets (copy, creatives, landing pages)
-4. Launch with small budget for testing
-5. Monitor metrics daily, optimize underperformers
-6. Scale winners, pause losers, document learnings
+### 3. Outreach
+- Personalized first message: reference specific content, why this creator, what you offer
+- No spray-and-pray DMs; no purchased lists; no private contact scraping (see Guardrails)
+- Offer clarity: deliverable, usage rights, exclusivity, timeline, fee
+- One example of past partnership or media kit if available
 
-## When NOT to Use
+### 4. Negotiation & Brief
+- Fee vs product-only vs affiliate; set usage rights + exclusivity windows explicitly
+- Written brief: hook/messaging, mandatory mentions, do-nots, disclosure requirements (e.g. `#ad`), posting window, revision limits
+- Give creative latitude; over-scripting kills authenticity
 
-- Task is about sales, not marketing (use sales skills)
-- Task is about product development (use product skills)
-- You need to analyze marketing data (use analytics skills)
-- Task is about customer support (use support skills)
-- You don't have marketing assets
-- Task requires legal review (consult legal)
+### 5. Track & Report
+Log: creator, platform, date, cost, deliverable, live URL, metrics when shared (reach, views, engagement, clicks). Metrics visibility varies; label "self-reported" when applicable.
 
-
-## Red Flags
-
-- **Metrics declining 3+ days**: Investigate funnel leaks or audience fatigue
-- **Ad spend with zero conversions**: Pause and review targeting/creative
-- **Email open rates below 15%**: Subject lines or sender reputation issue
-- **Bounce rate above 70%**: Landing page mismatch or slow load times
-- **Attribution gaps**: Missing UTM parameters or broken tracking pixels
-## Notes
-
-- This skill integrates with the broader 1ai-skills ecosystem
-- Combine with related marketing skills for maximum impact
-- Monitor output quality and iterate on configuration
-- Keep dependencies up to date for security and performance
-- Document custom workflows for team knowledge sharing
-## Notes
-
-- This skill integrates with the broader 1ai-skills ecosystem
-- Combine with related marketing skills for maximum impact
-- Monitor output quality and iterate on configuration
-- Keep dependencies up to date for security and performance
-- Document custom workflows for team knowledge sharing
-## Additional Resources
-
-- Review the 1ai-skills repository for related marketing skills
-- Check the references/ directory for checklists and templates
-- Join the community for best practices and support
-- Contribute improvements via pull requests
-
-## Verification
-
-- [ ] Skill output matches expected behavior
+## Quality Guardrails
+- Label sample size and confidence where based on self-reported metrics
+- Separate one loud comment from a repeated theme
+- Don't equate follower count with fit
+- Don't present non-public data as fact
 
 ## Process
+1. Discover — build candidate list from public sources (social profiles, search, link-in-bio)
+2. Vet — score 1-5 on niche fit, audience fit, reach, engagement, brand safety, contactability
+3. Outreach — personalized message referencing real content; clear offer terms
+4. Negotiate — fee/product-only/affiliate, usage rights, exclusivity, timeline, disclosure
+5. Track — log creator, cost, deliverable, live URL, metrics; report per-campaign
 
-```python
-# Example: SEO keyword analysis
-def analyze_keywords(keywords: list[str]) -> list[dict]:
-    results = []
-    for kw in keywords:
-        volume = get_search_volume(kw)
-        difficulty = get_difficulty(kw)
-        results.append({
-            "keyword": kw,
-            "volume": volume,
-            "difficulty": difficulty,
-            "opportunity": volume / max(difficulty, 1),
-        })
-    return sorted(results, key=lambda x: x["opportunity"], reverse=True)
-```
+## Verification
+- [ ] Fit/engagement score justified with public evidence or labeled "self-reported"
+- [ ] Outreach message references real content (no fabricated familiarity)
+- [ ] Terms (usage, exclusivity, timeline, fee) explicit in writing
+- [ ] Disclosure requirements per FTC/platform rules stated
+- [ ] Tracking log updated with live content and results
 
-1. Analyze the task requirements
-2. Apply domain expertise
-3. Verify output quality
+## Common Pitfalls
+- Treating high followers as proxy for results
+- Pitching before vetting audience match
+- Forgetting creative approval/brand-safety step before posting
+- No tracking of cost-per-engagement across creators
 
-## Anti-Rationalization Table
-
-| Rationalization | Reality |
-|---|---|
-| "Good products sell themselves" | They do not. Marketing is how people discover your product. |
-| "I will start marketing after launch" | Build audience before launch. Pre-launch momentum is critical. |
-| "SEO is dead" | SEO evolves. GEO (Generative Engine Optimization) is the new frontier. |
-
-## Sub-Skills & Specialized Playbooks
-
-| Sub-Skill | Trigger / Use Case | Reference File |
-| :--- | :--- | :--- |
-| `influencer-scouting` | Multi-platform creator discovery, qualification, outreach, negotiation, and ROI tracking | [SKILL.md](../../sales/influencer-scouting/SKILL.md) |
+## Related Skills
+- `research/social-intelligence` — audience/sentiment research before outreach
+- `marketing/paid-ads` — for amplification/paid usage rights
+- `content/multi-platform-distribution` — if you also distribute your channel content

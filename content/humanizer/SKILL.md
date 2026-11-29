@@ -91,7 +91,17 @@ Before rewriting by hand, scrub characters a keyboard does not produce: zero-wid
 
 ### 7. Evidence panel (optional, honest)
 
-If you want a repeatable check, score five signals locally: sentence-length variation (burstiness), concrete markers per 100 words (numbers, names — count spoken numbers like "zero dollars" and "twenty grand"), stock-vocabulary density, typographic fingerprint per 1k chars, and voice tells (contractions, person, staged reveals). Weight weakest signal meaningfully alongside the mean; require no single weak signal before calling a draft clean.
+If you want a repeatable check, score five signals locally (0-100, run `/check` if present, else judge by hand):
+
+| Check | Measures |
+|---|---|
+| BURSTINESS | sentence-length variation |
+| SPECIFICITY | numbers/names per 100 words, spoken counts included |
+| SLOP DENSITY | stock-vocabulary hits per 100 words |
+| FINGERPRINT | invisible chars, em/en dashes, curly quotes, ellipsis glyphs per 1k chars |
+| VOICE | contractions, person, structural tells |
+
+Verdict: mean of the five at ~60% weight, weakest single check ~40% — one signal below ~55 red-flags a pass. Rewriting shapes is human work; a regex pass only strips mechanical fingerprint.
 
 **Say this honestly:** these are local heuristics modelled on signals public AI detectors key on. They are not GPTZero/Originality/Turnitin, do not call those APIs, and cannot promise their verdicts. Never tell a user text is "undetectable". Structural tells ("It's not just X, it's Y", rule-of-three triads, video preambles, reflex follow bait) need human rewriting; flag them, do not regex-mangle them.
 

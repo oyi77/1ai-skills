@@ -69,13 +69,21 @@ The five checks name properties, not rewrites. A low number says "here is what t
 | Check | Measures | Lower looks like |
 |---|---|---|
 | LENGTH | speakability window (≤ ~12 words ideal, −8/word past) | off-the-cuff rambling past 20 words |
-| CONCRETE | numbers, money, proper nouns, spoken counts ("twenty grand") | abstract nouns only; "zero dollars" counted |
+| CONCRETE | numbers, money, proper nouns, spoken counts ("twenty grand"), dates | abstract nouns only; "zero dollars" counted |
 | STAKES | risk/loss/gain vocabulary | no reason to care beyond scrolling past |
 | FRONTLOAD | payload early; greetings/preambles/attention-demands penalized | "Hey guys, today I wanted to talk about…" |
 | AUDIENCE | explicit viewer ("you", "your") | unaddressed generality |
 
-Scores are heuristics on a 0–100 band, not measurements of your actual retention. The scorer was **not** validated against your niche, your face, or your audience — do not pick between two decent hooks on 1–2 points.
+Scores are heuristics on a 0–100 band, not measurements of your actual retention. The scorer was not validated against your niche, your face, or your audience — do not pick between two decent hooks on 1–2 points.
 
+| Verdict | Range | Meaning |
+|---|---|---|
+| STRONG | ≥70 overall, no dealbreaker | Shoot it |
+| OK | 45–69 | Revise |
+| WEAK | <45, or any greeting/preamble/attention-demand | Rewrite |
+| ABSTAIN | unclassifiable (too long or zero concrete markers) | Judge by ear |
+
+Dealbreaker logic: if greeting/preamble/attention-demand matches, verdict floors WEAK regardless of other checks.
 ## Common Pitfalls / Anti-Rationalization
 
 | Rationalization | Reality |

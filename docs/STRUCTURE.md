@@ -6,7 +6,7 @@ Auto-generated from `SKILLS.json`. Last generated: `python3 scripts/generate-str
 
 ## Overview
 
-**1457 skills** across **20 categories**.
+**1464 skills** across **20 categories**.
 
 ---
 
@@ -14,7 +14,7 @@ Auto-generated from `SKILLS.json`. Last generated: `python3 scripts/generate-str
 
 - [agents](../agents/_index.md) — 16 skills
 - [automation](../automation/_index.md) — 21 skills
-- [content](../content/_index.md) — 109 skills
+- [content](../content/_index.md) — 116 skills
 - [corporate](../corporate/_index.md) — 14 skills
 - [core](../core/_index.md) — 53 skills
 - [cybersecurity](../cybersecurity/_index.md) — 810 skills
@@ -162,7 +162,7 @@ Browse in [`automation/_index.md`](../automation/_index.md).
 
 ### Content (content/)
 
-_Total: 109 skills_
+_Total: 116 skills_
 
 Browse in [`content/_index.md`](../content/_index.md).
 
@@ -180,6 +180,9 @@ Browse in [`content/_index.md`](../content/_index.md).
 
 - [anti-slop-frontend](../content/anti-slop-frontend/) — Use when anti-slop frontend framework for AI agents. Enforces better layout, typography, motion, and spacing to counter generic AI-generated boilerplate UIs. Use when building frontend, countering generic AI UIs, need distinctive visual design, image-to-code pipeline.
   `frontend` `design` `ui` `anti-slop` `taste`
+
+- [audio-reactive-animation](../content/audio-reactive-animation/) — Use when syncing animation to audio — BPM/onset detection with librosa, word-level subtitles via WhisperX-class ASR, frame-accurate mapping into Remotion or HyperFrames, and final FFmpeg encode. Use for beat-synced cuts, music visualizers, karaoke captions, and podcast clips.
+  `audio` `animation` `beat-sync` `librosa` `whisperx`
 
 - [auto-clipper](../content/video/auto-clipper/) — Use when automatically clip long videos into short, engaging highlights for TikTok, Reels, and YouTube Shorts. Auto-detects scene changes, audio energy peaks, and transitions to create viral clips with professional quality.
   `auto` `clipper` `video` `shorts` `reels`
@@ -283,6 +286,9 @@ Browse in [`content/_index.md`](../content/_index.md).
 - [faceless-youtube](../content/video/faceless-youtube/) — Use when creating and automating faceless YouTube channels using AI-generated scripts, TTS voiceovers, stock footage, and automated publishing workflows with zero on-camera presence.
   `content` `video` `faceless` `youtube` `automation`
 
+- [font-forensics](../content/font-forensics/) — Use when identifying a typeface from a logo or screenshot and choosing a license-safe replacement — evidence tiers, visual comparison, webfont licensing checks, and fallback stacks. Use for font matching, logo typography audits, and accessible typography specs.
+  `typography` `fonts` `logo` `licensing` `accessibility`
+
 - [frontend-design](../content/frontend-design/) — Use when designing frontend systems — component architecture, Tailwind mastery, visual hierarchy, and responsive layouts. Covers design-system patterns, component composition, and responsive implementation.
   `content-creation` `design` `digital-content` `frontend` `media`
 
@@ -358,6 +364,9 @@ Browse in [`content/_index.md`](../content/_index.md).
 - [living-story-web](../content/living-story-web/) — Use when building immersive websites with living manhwa, interactive comics, articulated character or object animation, and scroll-directed storytelling — for requests like "make this feel like a live comic" or "make the character follow scrolling." Adapt to the current project and preserve its core functionality. Do not use for routine UI edits or standalone illustrations.
   `web-design` `interactive-storytelling` `animation` `manhwa` `scroll-animation`
 
+- [manim-math-animation](../content/manim-math-animation/) — Use when producing programmatic math, science, or geometry animations with Manim — Scene structure, Mobject transforms, .animate syntax, LaTeX prerequisites, CLI render modes, and output verification. Use for explainers, proofs, and formula visualizations.
+  `manim` `math` `animation` `python` `latex`
+
 - [marketing-director](../content/marketing-director/) — Use when managing all marketing activities across the 1ai business kingdom. Delegates paid ads, content, email, social, SEO, and analytics.
   `marketing` `director` `orchestrator` `growth` `advertising`
 
@@ -391,6 +400,12 @@ Browse in [`content/_index.md`](../content/_index.md).
 - [postcss-plugins](../content/postcss-plugins/) — Use when postCSS plugin ecosystem — Autoprefixer, cssnano, nesting, custom plugins, preset configuration.
   `content-creation` `digital-content` `media` `plugins` `postcss`
 
+- [prompt-library-curator](../content/prompt-library-curator/) — Use when collecting website and UI prompts from curated galleries into a reusable, rights-checked local library — intake criteria, metadata schema, prompt normalization, deduplication, and safe use of paid sources. Use for design prompt packs and inspiration research.
+  `prompts` `curation` `web-design` `licensing` `inspiration`
+
+- [r3f-scene-stack](../content/r3f-scene-stack/) — Use when building interactive React Three Fiber scenes that need rigid-body physics, cinematic postprocessing, GPU particles, or live parameter tuning — library boundaries, Suspense setup, collider choices, effect budgets, and runtime knobs. Use for 3D product demos and interactive scenes.
+  `threejs` `react-three-fiber` `rapier` `postprocessing` `particles`
+
 - [radix-primitives](../content/radix-primitives/) — Use when radix UI headless primitives — accessible, unstyled React components for dialogs, dropdowns, tooltips.
   `content-creation` `digital-content` `media` `primitives` `radix`
 
@@ -412,8 +427,14 @@ Browse in [`content/_index.md`](../content/_index.md).
 - [shadcn-ui](../content/shadcn-ui/) — Use when shadcn/ui component library — copy-paste React components, Tailwind CSS, Radix primitives, theming.
   `content-creation` `digital-content` `media` `shadcn`
 
+- [short-form-hook-lab](../content/short-form-hook-lab/) — Use when checking or ranking short-form opening lines (Reels, Shorts, TikToks) before shooting — five text-only heuristics with explicit limits for length and speakability, concrete markers, stakes, front-loading, and audience address. Use for hook drafts, hooks.txt batches, and pre-shoot triage. This is not a view predictor.
+  `hooks` `short-form` `reels` `shorts` `copywriting`
+
 - [slides](../content/slides/) — Use when create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.
   `slides` `presentations` `pitch-deck` `chartjs` `copywriting`
+
+- [social-post-audit](../content/social-post-audit/) — Use when auditing your own already-published social posts to find what actually worked — compute outlier multiple vs your own median, hold-at-3s, sends/reach, non-follower reach, and follows/reach; separate hook problems from profile problems. Use when asked "what's working on my account", "why did this flop", "read my insights", "audit my content".
+  `analytics` `audit` `instagram` `tiktok` `short-form`
 
 - [state-machine](../content/state-machine/) — Use when rendering every state of a component on a throwaway page with mock data and a switcher to work on each state.
   `components` `states` `testing` `prototyping`
@@ -478,7 +499,7 @@ Browse in [`content/_index.md`](../content/_index.md).
 - [viral-content-creator](../content/viral-content-creator/) — Use when generating 50+ video variations from one product image with hook-based A/B testing, viral score prediction, autopilot scheduling.
   `content` `media` `testing` `video` `viral`
 
-- [viral-research-engine](../content/viral-research-engine/) — Use when researching trending topics, generating high-retention hooks, finding content gaps, and analyzing competitors for short-form video creators on TikTok, Reels, and Shorts. Focuses on Indonesian market patterns.
+- [viral-research-engine](../content/viral-research-engine/) — Use when researching trending topics, generating high-retention hooks, ranking competitor short-form clips by account-relative outlier performance, finding content gaps, and analyzing competitors for TikTok, Reels, and Shorts creators. Focuses on Indonesian market patterns.
   `viral` `research` `trends` `hooks` `competitors`
 
 - [voice-ai](../content/voice-ai/) — Use when voice AI — text-to-speech (ElevenLabs, OpenAI TTS), speech-to-text (Whisper), voice cloning, real-time voice agents.
@@ -3907,8 +3928,8 @@ Browse in [`marketing/_index.md`](../marketing/_index.md).
 - [growth-engine](../marketing/growth-engine/) — Use when autonomous marketing experiment framework — design A/B tests, score hypotheses with ICE, validate results with statistical significance, and run automated optimization loops.
   `engine` `growth` `marketing` `seo` `money`
 
-- [influencer-outreach](../marketing/influencer-outreach/) — Use when influencer and creator partnership management — discovery, outreach, negotiation, campaign tracking. Use when running influencer marketing campaigns.
-  `growth` `influencer` `marketing` `outreach` `seo`
+- [influencer-outreach](../marketing/influencer-outreach/) — Use when running influencer and creator campaigns end-to-end — discovery, vetting, outreach, negotiation, brief, tracking — across Instagram, TikTok, YouTube, LinkedIn, and other public platforms. Use when relevant to launch, UGC, affiliate, or sponsorship work.
+  `influencer` `marketing` `outreach` `creator` `partnership`
 
 - [international-seo](../marketing/international-seo/) — Use when implementing and auditing international SEO strategies for multi-regional or multi-lingual websites. Use for hreflang reciprocity audits, regional URL structure planning, and preventing duplicate content across locales.
   `growth` `marketing` `seo` `money` `internationalization`
@@ -4453,7 +4474,7 @@ Browse in [`research/_index.md`](../research/_index.md).
 - [sherlock-research](../research/sherlock-research/) — Use when investigate problems systematically using Sherlock Holmes' method: observe, deduce, hypothesize, and verify. . Use when working with sherlock research.
   `analysis` `investigation` `research` `sherlock`
 
-- [social-intelligence](../research/social-intelligence/) — Use when cross-platform social media intelligence gathering using Agent Reach. Research trends, sentiment, competitive intel, and user insights from Twitter, Reddit, YouTube, XiaoHongShu across 35+ platforms. Use when researching social proof, market sentiment, viral content patterns, or competitive positioning.
+- [social-intelligence](../research/social-intelligence/) — Use when cross-platform social media intelligence gathering — research trends, sentiment, competitive intel, and user insights from Twitter, Reddit, YouTube, XiaoHongShu across 35+ platforms. Use when researching social proof, market sentiment, viral content patterns, or competitive positioning.
   `social-media` `research` `sentiment-analysis` `competitive-intelligence` `trend-monitoring`
 
 - [steve-jobs-product](../research/steve-jobs-product/) — Use when design products using Steve Jobs' philosophy: simplicity, user experience, intersection of technology and liberal arts. . Use when working with steve jobs product.
@@ -4610,4 +4631,4 @@ Browse in [`trading/_index.md`](../trading/_index.md).
   `algorithms` `asia` `breakout` `markets` `money`
 
 ---
-_Generated from 1457 skills across 20 categories._
+_Generated from 1464 skills across 20 categories._
