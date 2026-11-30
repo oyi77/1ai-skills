@@ -2,7 +2,7 @@
 
 ## Skills in Marketing
 
-_Total: 45_
+_Total: 46_
 
 - [ad-creative](./ad-creative/) — Use when ad creative production — visual briefs, copy variations, and A/B testing frameworks for ...
   `creative` `growth` `marketing` `seo` `testing`
@@ -111,6 +111,9 @@ _Total: 45_
 
 - [seo-auditor](./seo-auditor/) — Use when auditing and optimizing websites for search engines. Conducting technical SEO audits, tr...
   `auditor` `growth` `marketing` `monitoring` `seo`
+
+- [seo-drift](./seo-drift/) — Use when checking SEO regressions before and after deployments or tracking page-state changes ove...
+  `seo` `drift` `monitoring` `page-state` `regression`
 
 - [seo-optimizer](./seo-optimizer/) — Use when optimizing content for search engines. Perform keyword research, analyze on-page SEO, tr...
   `growth` `marketing` `optimizer` `money` `seo`

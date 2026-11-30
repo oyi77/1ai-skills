@@ -4,6 +4,9 @@ All notable changes to 1ai-skills are documented here. Format follows [Keep a Ch
 ## [Unreleased]
 
 ### Added
+- `marketing/seo-drift` — approved page-state baselines, regression comparison, append-only
+  SQLite capture history, and safe-fetch evidence requirements; distilled from
+  AgriciDaniel/claude-seo (upstream credits Dan Colta).
 - `content/short-form-hook-lab` — offline text-only hook triage with runnable `hook_lab.py`
   (five checks, dealbreaker logic, abstain path, JSON output) and explicit "not a view predictor"
   framing. Inspired by researched public hook-scoring work; implementation and thresholds rewritten.
@@ -12,6 +15,11 @@ All notable changes to 1ai-skills are documented here. Format follows [Keep a Ch
 - `docs/eval_coverage.md` refreshed: 54 cases / 410 checks / 1463 corpus.
 
 ### Changed
+- `mcp/servers/ffmpeg-mcp` — source/output safety checks, per-operation capability checks,
+  live MCP schema verification and mandatory output probing, informed by kajisho5/ffmpeg-skill.
+  These are caller-side workflow safeguards, not new server tools.
+- `cybersecurity/bug-hunting` and `bbot-recon` — ownership triage before testing,
+  disclosed-report grounding and scope-aware regression hunting, informed by Claude-BugHunter.
 - `content/humanizer` — added mechanical-pass section (invisible characters, typography) and
   honest five-signal evidence panel with explicit "not a detector API / not undetectable" boundary.
 - `content/viral-research-engine` — added account-relative ranking step (outlier multiple over

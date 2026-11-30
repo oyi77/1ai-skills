@@ -6,7 +6,7 @@ Auto-generated from `SKILLS.json`. Last generated: `python3 scripts/generate-str
 
 ## Overview
 
-**1464 skills** across **20 categories**.
+**1465 skills** across **20 categories**.
 
 ---
 
@@ -23,7 +23,7 @@ Auto-generated from `SKILLS.json`. Last generated: `python3 scripts/generate-str
 - [devops](../devops/_index.md) — 32 skills
 - [financial](../financial/_index.md) — 19 skills
 - [integrations](../integrations/_index.md) — 29 skills
-- [marketing](../marketing/_index.md) — 45 skills
+- [marketing](../marketing/_index.md) — 46 skills
 - [mcp](../mcp/_index.md) — 16 skills
 - [meta](../meta/_index.md) — 14 skills
 - [mindset](../mindset/_index.md) — 55 skills
@@ -3858,7 +3858,7 @@ Browse in [`integrations/_index.md`](../integrations/_index.md).
 
 ### Marketing (marketing/)
 
-_Total: 45 skills_
+_Total: 46 skills_
 
 Browse in [`marketing/_index.md`](../marketing/_index.md).
 
@@ -3969,6 +3969,9 @@ Browse in [`marketing/_index.md`](../marketing/_index.md).
 
 - [seo-auditor](../marketing/seo-auditor/) — Use when auditing and optimizing websites for search engines. Conducting technical SEO audits, tracking keyword rankings, analyzing competitor SEO, monitoring backlink profiles, optimizing existing content, improving local SEO visibility, and generating client-ready SEO reports.
   `auditor` `growth` `marketing` `monitoring` `seo`
+
+- [seo-drift](../marketing/seo-drift/) — Use when checking SEO regressions before and after deployments or tracking page-state changes over time. Capture approved baselines, compare titles, canonical URLs, robots directives, headings, structured data, status and optional performance evidence, then retain append-only SQLite history.
+  `seo` `drift` `monitoring` `page-state` `regression`
 
 - [seo-optimizer](../marketing/seo-optimizer/) — Use when optimizing content for search engines. Perform keyword research, analyze on-page SEO, track rankings, audit technical SEO, and improve organic visibility for sustainable traffic growth.
   `growth` `marketing` `optimizer` `money` `seo`
@@ -4631,4 +4634,4 @@ Browse in [`trading/_index.md`](../trading/_index.md).
   `algorithms` `asia` `breakout` `markets` `money`
 
 ---
-_Generated from 1464 skills across 20 categories._
+_Generated from 1465 skills across 20 categories._
