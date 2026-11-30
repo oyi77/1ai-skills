@@ -1,5 +1,5 @@
 {
-  "total_skills": 1465,
+  "total_skills": 1466,
   "category_count": 20,
   "categories": {
     "agents": 16,
@@ -21,7 +21,7 @@
     "productivity": 10,
     "research": 38,
     "sales": 15,
-    "trading": 27
+    "trading": 28
   },
   "skills": [
     {
@@ -33082,6 +33082,30 @@
       "version": "1.0.0",
       "author": "oyi77",
       "subdomain": "trading",
+      "roles": [
+        "quantitative-trader"
+      ],
+      "type": "trading"
+    },
+    {
+      "name": "us-equity-day-trader",
+      "category": "trading",
+      "description": "Use when conducting systematic US-equity day trading — scan thousands of charts for ORB/MOM setups, track breaking news and catalysts on watchlist, time entries with closed-bar confirmation, set stops/targets before entry, replay the rest of the session 10,000× against the stock's own recent bars to get honest odds, size the position from today's risk PASS, then route the exact order through the broker only after explicit user confirmation and platform approval.",
+      "domain": "trading",
+      "tags": [
+        "day-trading",
+        "us-equities",
+        "orb",
+        "opening-range-breakout",
+        "catalyst",
+        "simulation",
+        "position-sizing",
+        "risk-management",
+        "paper-trading"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "us-equity-day-trading",
       "roles": [
         "quantitative-trader"
       ],

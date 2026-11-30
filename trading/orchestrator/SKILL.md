@@ -123,13 +123,23 @@ async function runPipeline(input) {
     
     const riskCheck = await riskManager.validate(signal);
     
-    state = STATE.EXECUTING;
-    await checkpoint("execute", { signal, riskCheck });
-    
+    // EXPLICIT USER HANDOFF: risk approval must be explicitly confirmed before execution
     if (!riskCheck.approved) {
       state = STATE.IDLE;
-      return;
+      await slack.alert({ channel: "#trading-alerts", text: `Trade rejected by risk: ${riskCheck.reason}` });
+      return { riskRejected: true, reason: riskCheck.reason };
     }
+    
+    // HUMAN APPROVAL CHECKPOINT: user must confirm before execution
+    const userApproved = await confirmTradeExecution(signal, riskCheck);
+    if (!userApproved) {
+      state = STATE.IDLE;
+      await slack.alert({ channel: "#trading-alerts", text: "Trade execution cancelled by user" });
+      return { userCancelled: true, reason: "User cancelled execution" };
+    }
+    
+    state = STATE.EXECUTING;
+    await checkpoint("execute", { signal, riskCheck, userApproved: true });
     
     const result = await executor.execute({ ...signal, ...riskCheck });
     
