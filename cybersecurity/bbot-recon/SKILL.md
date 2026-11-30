@@ -100,6 +100,8 @@ Verify the target is authorized before any scanning begins.
 3. Check for rate limiting requirements or testing windows
 4. Record scope in local config for downstream reference
 
+**Ownership triage (before scanning).** Automated recon can match a common or dictionary-word brand name to unrelated organizations' domains, repositories, cloud buckets, mobile apps, typosquats, and breach data. Confirm each candidate asset against the program's declared domains/organizations before probing it. A scanner result is not authorization. If ownership remains ambiguous, exclude the asset and ask the program owner; never test it based on name similarity alone.
+
 ### Step 2: Target Configuration
 
 BBOT accepts multiple target types:

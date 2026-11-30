@@ -59,6 +59,10 @@ Verify the target is in-scope before any testing begins.
 4. Determine test type: web2, web3, mobile, or combined
 5. Record scope details in `.private/target.json` for downstream tools
 
+**Ownership triage (do before testing).** Automated recon keyword-matches on the brand name, so for any common/dictionary-word target the asset list is polluted by unrelated same-named companies — repos, cloud buckets, mobile apps, typosquats, breach corpora. Verify ownership of each candidate asset against the program's declared domains/orgs *before* probing it. Testing a same-named third party is an out-of-scope hit regardless of what the scanner reported. When in doubt, drop the asset, don't test it.
+
+**Ground in disclosed reports.** For each vuln class, consult public disclosed reports (HackerOne/Bugcrowd writeups) for the current payload/bypass/chain patterns before hunting. Clauses like "analyze the task" are not a method — cite real reports for the techniques you use and mark which are confirmed vs speculative. Never vendor raw report corpora into the repo.
+
 ### Step 2: Reconnaissance
 
 Map the attack surface before hunting.
@@ -112,6 +116,12 @@ Generate impact-first reports formatted for the target platform:
 - **Immunefi** — Web3-focused with on-chain PoC details
 
 Reports lead with impact (what an attacker can achieve), not with technical steps. Include clean PoC, affected endpoints, and suggested remediation.
+
+### Regression hunting (retainer / continuous scope)
+
+When re-testing a target you've hunted before, the question is "what changed?", not "what's here?". Keep a deterministic recon snapshot per target (asset list, ranked endpoints, tech stack, status codes, flagged secrets) and diff the new run against the last: new hosts, new endpoints, status-code flips, newly exposed secrets. Re-read cleared surface only when the diff points there. This finds fresh surface on retainer programs without burning hours re-testing old findings.
+
+These ownership-triage and regression-hunting practices are distilled from [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter). Revalidate current scope before every run; an old authorization or snapshot is not permission to probe a newly discovered asset. Store secret findings as redacted identifiers, never plaintext tokens in the diff history. Record collection failures and changed scan settings so missing observations do not masquerade as fixed vulnerabilities. Absence of a diff does not replace periodic coverage of unchanged surfaces.
 
 ## Memory System
 

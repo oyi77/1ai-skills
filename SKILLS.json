@@ -1,5 +1,5 @@
 {
-  "total_skills": 1464,
+  "total_skills": 1465,
   "category_count": 20,
   "categories": {
     "agents": 16,
@@ -13,7 +13,7 @@
     "devops": 32,
     "financial": 19,
     "integrations": 29,
-    "marketing": 45,
+    "marketing": 46,
     "mcp": 16,
     "meta": 14,
     "mindset": 55,
@@ -28571,6 +28571,34 @@
         "client seo report"
       ],
       "argument-hint": "[domain_or_url]",
+      "type": "marketing"
+    },
+    {
+      "name": "seo-drift",
+      "category": "marketing",
+      "description": "Use when checking SEO regressions before and after deployments or tracking page-state changes over time. Capture approved baselines, compare titles, canonical URLs, robots directives, headings, structured data, status and optional performance evidence, then retain append-only SQLite history.",
+      "domain": "marketing",
+      "tags": [
+        "seo",
+        "drift",
+        "monitoring",
+        "page-state",
+        "regression",
+        "sqlite"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "marketing",
+      "roles": [
+        "growth-marketer"
+      ],
+      "triggers": [
+        "seo drift",
+        "seo regression",
+        "baseline seo",
+        "track seo changes",
+        "post-deploy seo check"
+      ],
       "type": "marketing"
     },
     {

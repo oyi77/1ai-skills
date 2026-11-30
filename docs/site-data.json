@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-29T16:33:26.962821+00:00",
-  "total": 1464,
+  "generated": "2026-11-30T00:23:34.391846+00:00",
+  "total": 1465,
   "categories": [
     {
       "name": "cybersecurity",
@@ -24,7 +24,7 @@
     },
     {
       "name": "marketing",
-      "count": 45
+      "count": 46
     },
     {
       "name": "research",
@@ -5383,6 +5383,10 @@
     },
     {
       "name": "seo-auditor",
+      "category": "marketing"
+    },
+    {
+      "name": "seo-drift",
       "category": "marketing"
     },
     {

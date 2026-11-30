@@ -103,11 +103,12 @@ Register in a client config (Claude Code example):
 ## Workflow
 
 1. **Probe first.** Call `probe(path)` before any edit — confirm codecs/fps so `concat` inputs match and `cut` timings are sane.
-2. **Paths.** Inputs accept absolute paths or bare names resolved against `FFMPEG_MCP_WORKDIR`. Outputs default to a suffixed sibling of the source; pass `output=` to override.
+2. **Paths.** Inputs accept absolute paths or bare names resolved against `FFMPEG_MCP_WORKDIR`. Outputs default to a suffixed sibling (`<stem><suffix>`); `concat` defaults to `concat.mp4` in the workdir. A pre-existing file at the target path is replaced — pass a distinct `output=` for anything you care about.
 3. **Cut precision.** Default `cut` is stream-copy (fast, snaps to keyframes). Set `reencode=true` for frame-accurate boundaries at the cost of speed.
 4. **Concat constraint.** `concat` uses stream copy, so all inputs MUST share codec/container. Probe each first; mismatched inputs need `transcode` to a common format beforehand.
 5. **Normalize last.** Run `normalize_audio` after all edits — loudnorm re-encodes audio, so do it once at the end.
-6. **Verify output.** Every tool returns the written path. `probe` the result if correctness matters.
+6. **Preflight limits.** No server-level `doctor`: confirm `ffmpeg`/`ffprobe` on PATH before the session. Filter availability varies by FFmpeg build (e.g. `subtitles`, `libvidstab`); treat unknown-filter stderr as environment, not a bad call. Missing binary surfaces per call as `binary not found on PATH: ffmpeg`; timeouts/non-zero exits as `FFmpegError` with stderr.
+7. **Verify output.** Every tool returns the written path. Always `probe` the result and compare measured streams, duration, dimensions and audio against the requested output before claiming success.
 
 ### Error handling
 
@@ -118,6 +119,14 @@ All failures raise `FFmpegError` with the offending command and tail of stderr:
 - non-zero exit → `exit N … stderr: …`
 
 Never backgrounds a process and never invokes a shell — argv is passed directly, so there's no injection surface from quoted filenames.
+
+### Capability and contract discipline
+
+Distilled from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill): keep tool availability separate from global environment readiness, and derive client contracts from the tool's own argument definitions. This server does not ship that project's `doctor`, CLI, or overwrite flag. Inspect the installed FFmpeg build's filters/encoders for the requested operation; an unavailable subtitle renderer does not invalidate unrelated stream-copy tools. Do not label a missing component as proof that the call's arguments are correct — check both.
+
+When connecting a client, read the live MCP `tools/list` names and input schemas from this server before calling tools. FastMCP exposes schemas from the Python signatures; do not substitute the external project's argparse flags or maintain an independently guessed contract. After a signature change, compare the advertised schema with the changed function and its callers before updating examples. These are verification steps, not additional tools implemented here.
+
+**Source protection is caller-side here.** Before editing, resolve every input and destination, including symlinks and existing hard-link aliases; reject any destination aliasing an input. Select an unused output path unless replacing an existing result was explicitly authorized. The current server does not enforce these guards; `output=` and suffixed defaults alone do not guarantee safety.
 
 ## Anti-Rationalization Table
 
