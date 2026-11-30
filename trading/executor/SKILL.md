@@ -30,6 +30,11 @@ category: trading
 
 Execute trades on broker with proper slippage checks and safe abort procedures. The Executor serves as the final gatekeeper in the trading pipeline, ensuring all orders are placed only under acceptable market conditions with proper validation of execution quality. It implements dry-run testing, real-time slippage monitoring, and intelligent abort mechanisms to prevent poor executions.
 
+**Safety defaults:**
+- Paper trading by default (`paper: true`). Live execution requires an explicit live flag that is NOT set by any default config.
+- Every order carries an exact-order fingerprint (symbol + side + volume + price band) verified against today's approved risk PASS before placement.
+- No background execution — every order placement is initiated by an explicit user request in the current session, never by a daemon or scheduled loop.
+
 ## When to Use
 
 **Trigger phrases:**
@@ -74,18 +79,28 @@ if (dryRun.slippage > 2) {
 
 ### 2. Place Real Order with Validation
 
-After dry-run approval, place the actual order:
+After dry-run approval, place the actual order. Paper mode is the default; live placement requires an explicit `paper: false` flag PLUS a verified exact-order fingerprint + fresh price:
 
 ```typescript
-const result = await broker.order({
+const ORDER = {
   symbol: "XAUUSD",
   type: "market",
   side: "buy",
-  volume: 0.1
-});
+  volume: 0.1,
+  paper: true,             // DEFAULT — flip to false explicitly for live
+  fingerprint: "XAUUSD|BUY|0.1"  // exact-order hash verified by risk gate TODAY
+};
 
+// Live execution gate: fingerprint + fresh price must be verified first
+if (!ORDER.paper && !await verifyOrderFingerprint(ORDER, lastApprovedRiskPass)) {
+  return { executed: false, reason: "No matching risk PASS for this exact order" };
+}
+if (!ORDER.paper && !(await getPrice(ORDER.symbol)).quoteAgeMin < 5) {
+  return { executed: false, reason: "Stale price — re-quote before live order" };
+}
+
+const result = await broker.order(ORDER);
 await slack.notify("#trades", `Filled: ${result.ticket}`);
-```
 
 ### 3. Check Market Conditions Before Execution
 
