@@ -128,6 +128,7 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
+
 ## Common Failures
 
 | Claim | Requires | Not Sufficient |
