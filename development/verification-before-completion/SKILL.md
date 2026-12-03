@@ -128,6 +128,21 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
+## Claim Levels
+
+Not every claim carries the same weight. Tag each evidence-backed claim with its level before reporting it:
+
+| Level | Meaning | Acceptable phrasing |
+|-------|---------|---------------------|
+| `measured` | You ran the command, saw the output, can quote the number | "34/34 pass" — reportable as fact |
+| `inferred` | You reasoned from evidence you did not directly produce (agent report, CI badge, teammate's message) | "CI reports green as of commit `a1b2c3d`" — never "all tests pass" |
+| `guess` | No fresh evidence; extrapolation from prior runs or intuition | "Should be fine based on yesterday's run" — never a completion claim |
+
+**Rule:** completion claims (done, fixed, passing, ready) require `measured` evidence. Anything less must be labeled `inferred` or `guess` in the same sentence, with the source named.
+
+A claim without a level defaults to `guess` and must not be used to gate a commit, PR, or handoff.
+
+Related: `skill://formal-property-verification` tags verification results as `exhaustive | bounded | sampled` — a parallel discipline for formal checks.
 
 ## Common Failures
 

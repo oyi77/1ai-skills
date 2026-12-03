@@ -16,7 +16,7 @@ Every task follows this sequence. No exceptions.
 Full details: `~/.1ai/core/PROCESS.md` (auto-injected by hooks)
 
 ## This repo
-Production-ready AI agent skill library — 1465 skills across 20 categories with anti-rationalization tables, code examples, and verification checklists.
+Production-ready AI agent skill library — 1468 skills across 20 categories with anti-rationalization tables, code examples, and verification checklists.
 Stack: Node.js / Python / YAML skills
 Domain: Agent skill library — NOT a product repo. Do not add features here unless adding new skills.
 
@@ -77,7 +77,7 @@ cat ~/projects/1ai-skills/integrations/stripe-integration/SKILL.md
 | Category | Count | What it covers |
 |----------|------:|----------------|
 | cybersecurity | 810 | Threat hunting, forensics, pen testing, SOC, incident response |
-| development | 106 | TDD, debugging, code review, PRD, engineering workflows |
+| development | 108 | TDD, debugging, code review, PRD, engineering workflows |
 | content | 116 | Video, audio, design, writing, docs |
 | mindset | 55 | Negotiation, leadership, critical thinking |
 | marketing | 46 | SEO, viral content, email, ads, growth |
@@ -86,7 +86,7 @@ cat ~/projects/1ai-skills/integrations/stripe-integration/SKILL.md
 | devops | 32 | Docker, Kubernetes, CI/CD, cloud ops, GitOps |
 | automation | 21 | Bots, workflows, scrapers, process automation |
 | research | 38 | Deep research, market analysis, competitive intelligence |
-| trading | 27 | Crypto, DeFi, Polymarket, trading strategies |
+| trading | 28 | Crypto, DeFi, Polymarket, trading strategies |
 | operations | 20 | Business ops, governance, HR, legal, project management |
 | agents | 16 | AI agent orchestration, coding, research, autonomous execution |
 | mcp | 16 | Model Context Protocol servers and tool integrations |

@@ -1,5 +1,5 @@
 {
-  "total_skills": 1466,
+  "total_skills": 1468,
   "category_count": 20,
   "categories": {
     "agents": 16,
@@ -9,7 +9,7 @@
     "corporate": 14,
     "cybersecurity": 810,
     "data": 8,
-    "development": 106,
+    "development": 108,
     "devops": 32,
     "financial": 19,
     "integrations": 29,
@@ -24616,6 +24616,41 @@
       "type": "dev"
     },
     {
+      "name": "formal-property-verification",
+      "category": "development",
+      "description": "Use when code that carries logic — state machines, money, permissions, parsers, protocols — needs correctness claims: six property kinds, tagged exhaustive or bounded or sampled, in a git-tracked ledger keyed by code hash.",
+      "domain": "development",
+      "tags": [
+        "formal-verification",
+        "properties",
+        "invariants",
+        "state-machine",
+        "exhaustive",
+        "bounded",
+        "sampled",
+        "ledger",
+        "spec",
+        "testing"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "software-development",
+      "roles": [
+        "qa-automation-engineer"
+      ],
+      "triggers": [
+        "formal verification",
+        "six properties",
+        "invariant check",
+        "property-based testing",
+        "state machine verification",
+        "prove correctness",
+        "verify logic exhaustively",
+        "bounded model check"
+      ],
+      "type": "dev"
+    },
+    {
       "name": "free-dev-resources",
       "category": "development",
       "description": "Use when recommend free-tier developer services and SaaS tools. Use when choosing free infrastructure, comparing free tiers, setting up side projects, or optimizing costs for startups and indie devs.",
@@ -25001,6 +25036,39 @@
       "subdomain": "software-development",
       "roles": [
         "qa-automation-engineer"
+      ],
+      "type": "dev"
+    },
+    {
+      "name": "plant-defect-proof",
+      "category": "development",
+      "description": "Use when a test, check, or verification command is green and about to be trusted: plant a real defect in a scratch copy, confirm the check reports FAIL, and keep that failing output as evidence beside the green pass.",
+      "domain": "development",
+      "tags": [
+        "verification",
+        "testing",
+        "planted-bug",
+        "red-run",
+        "negative-control",
+        "proof-of-failure",
+        "mutation",
+        "check-effectiveness"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "software-development",
+      "roles": [
+        "qa-automation-engineer"
+      ],
+      "triggers": [
+        "prove the check can fail",
+        "plant a bug",
+        "show it fails",
+        "negative control",
+        "red-run evidence",
+        "check effectiveness",
+        "mutation proof",
+        "keep the failing run"
       ],
       "type": "dev"
     },

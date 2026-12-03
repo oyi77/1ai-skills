@@ -17,10 +17,6 @@ All notable changes to 1ai-skills are documented here. Format follows [Keep a Ch
 - `development/plant-defect-proof` — kept-red-run evidence discipline: plant a real defect in a scratch copy, confirm the check reports FAIL, keep the failing output beside the green pass; adapted from DeadInternetStudios/100x-engineer-skill (MIT).
 - Registry `SKILLS.json` rebuilt: 1466 → 1468 skills; development 106 → 108. Doc counts synced.
 - `development/verification-before-completion` — added `## Claim Levels` (measured / inferred / guess) with completion-gate rule; `development/tdd-bug-reproduction` — added `## Kept-Evidence Discipline` table (RED/GREEN).
-- `development/formal-property-verification` — six-property taxonomy (state, transitions, preconditions, postconditions, invariants, liveness) with `exhaustive | bounded | sampled` claim levels, git-tracked ledger keyed by code hash, and mandatory planted-defect proof before trust; adapted from DeadInternetStudios/100x-engineer-skill (MIT).
-- `development/plant-defect-proof` — kept-red-run evidence discipline: plant a real defect, confirm the check reports FAIL, keep the failing output beside the green pass; adapted from DeadInternetStudios/100x-engineer-skill (MIT).
-- Registry `SKILLS.json` rebuilt: 1466 → 1468 skills; development 106 → 108. Doc counts synced.
-- `development/verification-before-completion` — added `## Claim Levels` (measured / inferred / guess) with completion-gate rule; `development/tdd-bug-reproduction` — added `## Kept-Evidence Discipline` table (RED/GREEN).
 
 ### Changed
 - `mcp/servers/ffmpeg-mcp` — source/output safety checks, per-operation capability checks,
