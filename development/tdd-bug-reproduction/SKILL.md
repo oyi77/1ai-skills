@@ -200,3 +200,16 @@ npm test
 - [ ] Adjacent boundary values and edge cases added to the test suite (Refactor verified).
 - [ ] Sibling files and handlers audited for identical bug patterns.
 - [ ] Full repository test suite passes with zero regressions.
+
+## Kept-Evidence Discipline
+
+The Red-Green cycle produces two outputs worth keeping in the repo:
+
+| Phase | File | Proves |
+|---|---|---|
+| RED | `verify/red/<bug-id>.txt` | The test catches the defect — it can fail |
+| GREEN | test log, CI artifact, or inline note | The fix resolves it without regressions |
+
+Save the RED output before applying the fix. It is the durable proof the regression test is not vacuous. Without it, a future reader cannot tell whether the test was ever demonstrated to fail.
+
+For checks and properties beyond a single bug fix, see `skill://plant-defect-proof`. For formal properties with a git-tracked ledger, see `skill://formal-property-verification`.
