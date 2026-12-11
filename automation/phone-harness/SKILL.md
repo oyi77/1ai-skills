@@ -17,8 +17,10 @@ tags:
 - ocr
 - phonefarm
 - phone
+- tailscale
 - uiautomator
-version: 1.0.0
+- wireless-debugging
+version: 1.1.0
 category: automation
 ---
 
@@ -79,6 +81,67 @@ Key helpers: `ocr()`, `ui()`, `find_nodes()`, `tap_ui()`, `tap_text()`,
 `screenshot()`, `open_app()`, `back()`, `current_app()`, `list_apps()`,
 `swipe()`, `scroll()`, `type_text()`, `press()`.
 
+## Remote Android over Tailscale (wireless debugging)
+
+When the phone is not on USB or the same LAN but is on the owner's Tailscale
+network, adb still works: wireless-debugging adbd listens on the phone's
+tailnet address, and adb is plain TCP. adb itself has **no proxy support**,
+so if the workstation reaches the tailnet only through an HTTP CONNECT tunnel
+proxy, put a small TCP forwarder in front:
+
+```
+adb ──► 127.0.0.1:<port> ──► forwarder ──CONNECT──► tunnel proxy ──► phone tailnet IP:<port>
+```
+
+Pairing flow (owner drives the phone; agent never guesses codes):
+
+1. Owner: Settings → Developer options → **Wireless debugging** ON →
+   **Pair device with pairing code**. Owner reads out the pairing code and
+   pairing port, plus the connect port on the main wireless-debugging screen.
+   The IP shown on the phone may be its Wi-Fi or tailnet address — use the
+   tailnet address with the same ports when connecting remotely.
+2. Start one forwarder per port (pairing port and connect port differ),
+   then pair and connect through localhost:
+   ```bash
+   echo <pairing-code> | adb pair 127.0.0.1:<pairing-port>
+   adb connect 127.0.0.1:<connect-port>
+   adb devices   # must show "device", not offline/unauthorized
+   ```
+3. The pairing code is short-lived and single-purpose: use it once, never
+   store it in files, memory, or logs. Pairing persists — reconnecting later
+   needs only the current connect port while wireless debugging stays on.
+   Ports change when wireless debugging restarts; a dead connect port usually
+   means it toggled off or the port rotated — ask the owner for the current
+   port instead of re-pairing blindly.
+4. Pairing grants full adb access (shell, screen read, taps). Owner can
+   revoke anytime: wireless debugging OFF or "Revoke authorizations".
+   First connection to a new tailnet address may need the owner's network
+   approval — expect a wait, don't retry-hammer.
+
+Minimal forwarder (one per target port): listen on 127.0.0.1, for each
+connection open a socket to the tunnel proxy, send
+`CONNECT <phone-ip>:<port> HTTP/1.1`, check for `200`, then relay bytes both
+ways (thread per direction; forward any bytes already read past the CONNECT
+response headers). Tolerate a slow CONNECT — approval can take a while.
+
+## Screen-Reading Discipline (uiautomator)
+
+- **Verify dump freshness.** `uiautomator dump` fails on animated/React/
+  WebView screens (`ERROR: could not get idle state.`) and a failed dump
+  leaves the previous `ui.xml` in place — parsing it acts on a stale tree.
+  Always: delete `ui.xml` first, run dump under `timeout`, check exit status
+  and that a fresh file was written, only then parse.
+- **Locate taps from the dump, never fixed coordinates.** Nav bars shift when
+  banners appear/disappear, tiles rotate, sheets remember scroll. Find the
+  target node's bounds in the fresh tree and tap its center.
+- **Verify after every tap** that the screen actually changed (fresh dump or
+  screenshot) before issuing the next action; slow transitions mean a tap
+  aimed at the old screen can land on the new one.
+- WebView/SDK screens may dump as a single scene node or nothing — fall back
+  to screenshot/OCR there, never blind-tap by position in sensitive apps.
+- **Leave the device tidy**: back out to the app's home screen (or the state
+  you found it in) when done; restore awake settings (`android rest`).
+
 ## Anti-Rationalization Table
 
 | Rationalization | Reality |
@@ -89,13 +152,20 @@ Key helpers: `ocr()`, `ui()`, `find_nodes()`, `tap_ui()`, `tap_text()`,
 | "Screenshot pixel coords are fine for tap()" | iOS only: convert via `image_point()`; Android is 1:1 |
 | "One big batch is faster" | Unverified batches fail silently; batch only proven steps |
 | "uiautomator dump is stuck" | Known hang on React/WebView screens; use timeout + OCR fallback |
+| "The dump file exists, so it's current" | Failed dumps leave the old ui.xml; delete first, verify freshness |
+| "Coordinates from last session still work" | Banners/tiles/scroll shift layout; locate taps from a fresh dump |
+| "I'll store the pairing code for next time" | Pairing codes are short-lived; pairing persists, codes never get stored |
+| "Connect failed, re-pair from scratch" | Port probably rotated/wireless debugging toggled; ask owner for current connect port first |
 
 ## Verification
 
 - [ ] `phone-harness --doctor` passes
 - [ ] `adb devices` shows target device
 - [ ] Named what should change before acting; verified it changed after
+- [ ] Every dump was fresh (old ui.xml deleted, dump success checked)
+- [ ] Tap targets located from the fresh tree, not remembered coordinates
 - [ ] No settings/messages/purchases without explicit user approval
+- [ ] Device left tidy (home screen / original state, awake settings restored)
 
 ## Code Example
 
