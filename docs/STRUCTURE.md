@@ -6,32 +6,32 @@ Auto-generated from `SKILLS.json`. Last generated: `python3 scripts/generate-str
 
 ## Overview
 
-**1465 skills** across **20 categories**.
+**1472 skills** across **20 categories**.
 
 ---
 
 ## Category Index
 
 - [agents](../agents/_index.md) — 16 skills
-- [automation](../automation/_index.md) — 21 skills
+- [automation](../automation/_index.md) — 24 skills
 - [content](../content/_index.md) — 116 skills
 - [corporate](../corporate/_index.md) — 14 skills
 - [core](../core/_index.md) — 53 skills
 - [cybersecurity](../cybersecurity/_index.md) — 810 skills
 - [data](../data/_index.md) — 8 skills
-- [development](../development/_index.md) — 106 skills
+- [development](../development/_index.md) — 108 skills
 - [devops](../devops/_index.md) — 32 skills
 - [financial](../financial/_index.md) — 19 skills
 - [integrations](../integrations/_index.md) — 29 skills
 - [marketing](../marketing/_index.md) — 46 skills
-- [mcp](../mcp/_index.md) — 16 skills
+- [mcp](../mcp/_index.md) — 17 skills
 - [meta](../meta/_index.md) — 14 skills
 - [mindset](../mindset/_index.md) — 55 skills
 - [operations](../operations/_index.md) — 20 skills
 - [productivity](../productivity/_index.md) — 10 skills
 - [research](../research/_index.md) — 38 skills
 - [sales](../sales/_index.md) — 15 skills
-- [trading](../trading/_index.md) — 27 skills
+- [trading](../trading/_index.md) — 28 skills
 
 ---
 
@@ -93,7 +93,7 @@ Browse in [`agents/_index.md`](../agents/_index.md).
 
 ### Automation (automation/)
 
-_Total: 21 skills_
+_Total: 24 skills_
 
 Browse in [`automation/_index.md`](../automation/_index.md).
 
@@ -109,6 +109,9 @@ Browse in [`automation/_index.md`](../automation/_index.md).
 - [content-publisher](../automation/content-publisher/) — Use when automating drafting and publishing articles to Substack and Medium with SEO optimization, editorial calendars, and cross-platform distribution.
   `automation` `content` `productivity` `publisher` `seo`
 
+- [flip-app](../automation/flip-app/) — Operate the Flip Android app (id.flip, Indonesian money-transfer app) over adb — read transaction history and detail screens as payment evidence, navigate transfer/top-up flows, and map screens safely. Use when verifying a Flip disbursement, checking Flip transaction status, reading Flip mutasi/history, or preparing a Flip transfer. Read-only by default; money movement only on explicit owner authorization.
+  `adb` `android` `automation` `device-control` `flip`
+
 - [flowise-builder](../automation/flowise-builder/) — Use when flowise visual LLM workflow builder — drag-drop chatflows, API endpoints, document loaders, tools. Use when working with flowise builder.
   `api` `automation` `builder` `flowise` `productivity`
 
@@ -118,6 +121,9 @@ Browse in [`automation/_index.md`](../automation/_index.md).
 - [joko-moltbook](../automation/joko-moltbook/) — Use when queue-driven Moltbook posting agent with deduplication, idempotent operations, exponential backoff retries, and real-time monitoring. Use when working with joko moltbook.
   `ai-agent` `automation` `joko` `moltbook` `monitoring`
 
+- [krom-app](../automation/krom-app/) — Operate the Krom Android app (com.krom.android, Krom bank app) over adb — read Riwayat Transaksi (mutasi) and Detail Transaksi as payment evidence, navigate transfer/topup menus, and detect logged-out state. Use when verifying a bank transfer landed in Krom, checking Krom mutasi, or preparing a Krom transfer. Read-only by default; money movement only on explicit owner authorization.
+  `adb` `android` `automation` `bank` `device-control`
+
 - [lakefs-versioning](../automation/lakefs-versioning/) — Use when lakeFS data versioning — Git-like branching for data lakes, atomic commits, time travel, CI/CD. Use when working with lakefs versioning.
   `automation` `lakefs` `productivity` `versioning` `workflow`
 
@@ -126,6 +132,9 @@ Browse in [`automation/_index.md`](../automation/_index.md).
 
 - [moltbook-interact](../automation/moltbook-interact/) — Use when automating Moltbook engagement — content posting, community management, sentiment-aware replies, and account growth at scale.
   `automation` `interact` `moltbook` `productivity` `workflow`
+
+- [mybca-app](../automation/mybca-app/) — Operate the myBCA Android app (com.bca.mybca.omni.android, BCA bank app) over adb — read mutasi (Account Transactions) and Activity history as payment evidence, navigate transfer/payment menus, and detect session expiry. Use when verifying a bank transfer landed in BCA, checking BCA mutasi, or preparing a BCA transfer. Read-only by default; money movement only on explicit owner authorization.
+  `adb` `android` `automation` `bank` `bca`
 
 - [n8n-workflows](../automation/n8n-workflows/) — Use when n8n workflow automation — nodes, triggers, expressions, credentials, webhooks, error handling. Use when working with n8n workflows.
   `automation` `n8n` `productivity` `webhook` `workflow`
@@ -3276,7 +3285,7 @@ Browse in [`data/_index.md`](../data/_index.md).
 
 ### Development (development/)
 
-_Total: 106 skills_
+_Total: 108 skills_
 
 Browse in [`development/_index.md`](../development/_index.md).
 
@@ -3412,6 +3421,9 @@ Browse in [`development/_index.md`](../development/_index.md).
 - [flutter-dev](../development/flutter-dev/) — Use when flutter cross-platform development — Dart, widgets, state management, platform channels, Firebase integration. Use when working with flutter dev.
   `coding` `dev` `flutter` `software-engineering` `testing`
 
+- [formal-property-verification](../development/formal-property-verification/) — Use when code that carries logic — state machines, money, permissions, parsers, protocols — needs correctness claims: six property kinds, tagged exhaustive or bounded or sampled, in a git-tracked ledger keyed by code hash.
+  `formal-verification` `properties` `invariants` `state-machine` `exhaustive`
+
 - [free-dev-resources](../development/free-dev-resources/) — Use when recommend free-tier developer services and SaaS tools. Use when choosing free infrastructure, comparing free tiers, setting up side projects, or optimizing costs for startups and indie devs.
   `free-tier` `saas` `cost-optimization` `developer-tools` `cloud`
 
@@ -3468,6 +3480,9 @@ Browse in [`development/_index.md`](../development/_index.md).
 
 - [planetscale-patterns](../development/planetscale-patterns/) — Use when planetScale MySQL — branching, deploy requests, Vitess sharding, connection handling, schema management. Use when working with planetscale patterns.
   `coding` `patterns` `planetscale` `software-engineering` `testing`
+
+- [plant-defect-proof](../development/plant-defect-proof/) — Use when a test, check, or verification command is green and about to be trusted: plant a real defect in a scratch copy, confirm the check reports FAIL, and keep that failing output as evidence beside the green pass.
+  `verification` `testing` `planted-bug` `red-run` `negative-control`
 
 - [playwright-e2e](../development/playwright-e2e/) — Use when end-to-end test automation with Playwright — cross-browser testing, page objects, and CI integration. Use when working with playwright e2e.
   `coding` `e2e` `playwright` `software-engineering` `testing`
@@ -4002,7 +4017,7 @@ Browse in [`marketing/_index.md`](../marketing/_index.md).
 
 ### Mcp (mcp/)
 
-_Total: 16 skills_
+_Total: 17 skills_
 
 Browse in [`mcp/_index.md`](../mcp/_index.md).
 
@@ -4020,6 +4035,9 @@ Browse in [`mcp/_index.md`](../mcp/_index.md).
 
 - [github-mcp](../mcp/servers/github-mcp/) — Use when mCP server for GitHub automation. Manage repos, issues, PRs, and workflows through the Model Context Protocol. Use when working with github mcp.
   `github` `mcp` `mcp-server` `model-context-protocol` `tool-integration`
+
+- [health-vietnam-mcp](../mcp/servers/health-vietnam-mcp/) — Use when querying evidence-based medical reference guides, interpreting lab results, or running WHO Asia-Pacific clinical and nutrition calculators via a zero-auth Streamable HTTP MCP server.
+  `mcp` `mcp-server` `model-context-protocol` `healthcare` `clinical-calculators`
 
 - [linear-mcp](../mcp/servers/linear-mcp/) — Use when linear Mcp. Use when working with linear mcp in mcp domain.
   `linear` `mcp` `mcp-server` `model-context-protocol` `tool-integration`
@@ -4548,7 +4566,7 @@ Browse in [`sales/_index.md`](../sales/_index.md).
 
 ### Trading (trading/)
 
-_Total: 27 skills_
+_Total: 28 skills_
 
 Browse in [`trading/_index.md`](../trading/_index.md).
 
@@ -4630,8 +4648,11 @@ Browse in [`trading/_index.md`](../trading/_index.md).
 - [tushare-finance](../trading/tushare-finance/) — Use when 获取中国金融市场数据（A股、港股、美股、基金、期货、债券）。支持220+个Tushare Pro接口：股票行情、财务报表、宏观经济指标。当用户请求股价数据、财务分析、指数行情、GDP/CPI等宏观数据时使用。. Use when working with tushare finance.
   `algorithms` `finance` `markets` `trading` `tushare`
 
+- [us-equity-day-trader](../trading/us-equity-day-trader/) — Use when conducting systematic US-equity day trading — scan thousands of charts for ORB/MOM setups, track breaking news and catalysts on watchlist, time entries with closed-bar confirmation, set stops/targets before entry, replay the rest of the session 10,000× against the stock's own recent bars to get honest odds, size the position from today's risk PASS, then route the exact order through the broker only after explicit user confirmation and platform approval.
+  `day-trading` `us-equities` `orb` `opening-range-breakout` `catalyst`
+
 - [xauusd-asia-7c-breakout](../trading/xauusd-asia-7c-breakout/) — Use when xAUUSD Asia 7-Candle Breakout strategy with backtest, paper trade, and real trade modes. Use when trading gold on the Asia session breakout strategy, running historical backtests, setting up paper trading simulations, or executing live trades with the 7-candle breakout system.
   `algorithms` `asia` `breakout` `markets` `money`
 
 ---
-_Generated from 1465 skills across 20 categories._
+_Generated from 1472 skills across 20 categories._

@@ -1,5 +1,5 @@
 {
-  "total_skills": 1471,
+  "total_skills": 1472,
   "category_count": 20,
   "categories": {
     "agents": 16,
@@ -14,7 +14,7 @@
     "financial": 19,
     "integrations": 29,
     "marketing": 46,
-    "mcp": 16,
+    "mcp": 17,
     "meta": 14,
     "mindset": 55,
     "operations": 20,
@@ -485,6 +485,31 @@
       "type": "automation"
     },
     {
+      "name": "flip-app",
+      "category": "automation",
+      "description": "Operate the Flip Android app (id.flip, Indonesian money-transfer app) over adb — read transaction history and detail screens as payment evidence, navigate transfer/top-up flows, and map screens safely. Use when verifying a Flip disbursement, checking Flip transaction status, reading Flip mutasi/history, or preparing a Flip transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "device-control",
+        "flip",
+        "fintech",
+        "indonesia",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "flowise-builder",
       "category": "automation",
       "description": "Use when flowise visual LLM workflow builder — drag-drop chatflows, API endpoints, document loaders, tools. Use when working with flowise builder.",
@@ -543,6 +568,33 @@
       "version": "1.0.0",
       "author": "oyi77",
       "subdomain": "workflow-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "krom-app",
+      "category": "automation",
+      "description": "Operate the Krom Android app (com.krom.android, Krom bank app) over adb — read Riwayat Transaksi (mutasi) and Detail Transaksi as payment evidence, navigate transfer/topup menus, and detect logged-out state. Use when verifying a bank transfer landed in Krom, checking Krom mutasi, or preparing a Krom transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "bank",
+        "device-control",
+        "fintech",
+        "indonesia",
+        "krom",
+        "mutasi",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
       "roles": [
         "devops-sre-engineer"
       ],
@@ -610,6 +662,33 @@
       "type": "automation"
     },
     {
+      "name": "mybca-app",
+      "category": "automation",
+      "description": "Operate the myBCA Android app (com.bca.mybca.omni.android, BCA bank app) over adb — read mutasi (Account Transactions) and Activity history as payment evidence, navigate transfer/payment menus, and detect session expiry. Use when verifying a bank transfer landed in BCA, checking BCA mutasi, or preparing a BCA transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "bank",
+        "bca",
+        "device-control",
+        "fintech",
+        "indonesia",
+        "mutasi",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "n8n-workflows",
       "category": "automation",
       "description": "Use when n8n workflow automation — nodes, triggers, expressions, credentials, webhooks, error handling. Use when working with n8n workflows.",
@@ -643,9 +722,11 @@
         "ocr",
         "phonefarm",
         "phone",
-        "uiautomator"
+        "tailscale",
+        "uiautomator",
+        "wireless-debugging"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "oyi77",
       "subdomain": "device-automation",
       "roles": [
@@ -28993,6 +29074,28 @@
       ],
       "version": "1.0.0",
       "author": "oyi77",
+      "subdomain": "mcp",
+      "roles": [
+        "ai-ml-engineer"
+      ],
+      "type": "mcp"
+    },
+    {
+      "name": "health-vietnam-mcp",
+      "category": "mcp",
+      "description": "Use when querying evidence-based medical reference guides, interpreting lab results, or running WHO Asia-Pacific clinical and nutrition calculators via a zero-auth Streamable HTTP MCP server.",
+      "domain": "mcp",
+      "tags": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "healthcare",
+        "clinical-calculators",
+        "nutrition",
+        "streamable-http"
+      ],
+      "version": "1.0.0",
+      "author": "pluginmd",
       "subdomain": "mcp",
       "roles": [
         "ai-ml-engineer"

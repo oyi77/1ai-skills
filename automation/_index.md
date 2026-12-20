@@ -2,7 +2,7 @@
 
 ## Skills in Automation
 
-_Total: 21_
+_Total: 24_
 
 - [agent-reach-channels](./scrapers/agent-reach-channels/) — Use when multi-platform e-commerce and messaging channel extraction (Shopee, TikTok Shop, WeChat)
   `ecommerce` `scraping` `agent-reach` `shopee` `tiktok`
@@ -16,6 +16,9 @@ _Total: 21_
 - [content-publisher](./content-publisher/) — Use when automating drafting and publishing articles to Substack and Medium with SEO optimization...
   `automation` `content` `productivity` `publisher` `seo`
 
+- [flip-app](./flip-app/) — Operate the Flip Android app (id.flip, Indonesian money-transfer app) over adb — read transaction...
+  `adb` `android` `automation` `device-control` `flip`
+
 - [flowise-builder](./flowise-builder/) — Use when flowise visual LLM workflow builder — drag-drop chatflows, API endpoints, document loade...
   `api` `automation` `builder` `flowise` `productivity`
 
@@ -25,6 +28,9 @@ _Total: 21_
 - [joko-moltbook](./joko-moltbook/) — Use when queue-driven Moltbook posting agent with deduplication, idempotent operations, exponenti...
   `ai-agent` `automation` `joko` `moltbook` `monitoring`
 
+- [krom-app](./krom-app/) — Operate the Krom Android app (com.krom.android, Krom bank app) over adb — read Riwayat Transaksi ...
+  `adb` `android` `automation` `bank` `device-control`
+
 - [lakefs-versioning](./lakefs-versioning/) — Use when lakeFS data versioning — Git-like branching for data lakes, atomic commits, time travel,...
   `automation` `lakefs` `productivity` `versioning` `workflow`
 
@@ -33,6 +39,9 @@ _Total: 21_
 
 - [moltbook-interact](./moltbook-interact/) — Use when automating Moltbook engagement — content posting, community management, sentiment-aware ...
   `automation` `interact` `moltbook` `productivity` `workflow`
+
+- [mybca-app](./mybca-app/) — Operate the myBCA Android app (com.bca.mybca.omni.android, BCA bank app) over adb — read mutasi (...
+  `adb` `android` `automation` `bank` `bca`
 
 - [n8n-workflows](./n8n-workflows/) — Use when n8n workflow automation — nodes, triggers, expressions, credentials, webhooks, error han...
   `automation` `n8n` `productivity` `webhook` `workflow`

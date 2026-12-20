@@ -16,7 +16,7 @@ Every task follows this sequence. No exceptions.
 Full details: `~/.1ai/core/PROCESS.md` (auto-injected by hooks)
 
 ## This repo
-Production-ready AI agent skill library — 1468 skills across 20 categories with anti-rationalization tables, code examples, and verification checklists.
+Production-ready AI agent skill library — 1472 skills across 20 categories with anti-rationalization tables, code examples, and verification checklists.
 Stack: Node.js / Python / YAML skills
 Domain: Agent skill library — NOT a product repo. Do not add features here unless adding new skills.
 
@@ -84,12 +84,12 @@ cat ~/projects/1ai-skills/integrations/stripe-integration/SKILL.md
 | core | 53 | AI infrastructure, memory, self-improvement, model routing |
 | integrations | 29 | GitHub, Discord, Notion, Slack, Stripe, Firebase, Supabase |
 | devops | 32 | Docker, Kubernetes, CI/CD, cloud ops, GitOps |
-| automation | 21 | Bots, workflows, scrapers, process automation |
+| automation | 24 | Bots, workflows, scrapers, process automation |
 | research | 38 | Deep research, market analysis, competitive intelligence |
 | trading | 28 | Crypto, DeFi, Polymarket, trading strategies |
 | operations | 20 | Business ops, governance, HR, legal, project management |
 | agents | 16 | AI agent orchestration, coding, research, autonomous execution |
-| mcp | 16 | Model Context Protocol servers and tool integrations |
+| mcp | 17 | Model Context Protocol servers and tool integrations |
 | meta | 14 | Self-evolving meta-skills, performance monitoring |
 | financial | 19 | Finance analysis, valuation, tax, portfolio management |
 | sales | 15 | Lead gen, CRM, outreach, sales automation |

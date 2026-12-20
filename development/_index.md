@@ -2,7 +2,7 @@
 
 ## Skills in Development
 
-_Total: 106_
+_Total: 108_
 
 - [adhd-style-eval-run](./adhd-style-eval-run/) — Use when running or resuming the i-have-adhd paired blind response-style eval (baseline vs candid...
   `eval` `evaluation` `response-style` `rules` `baseline`
@@ -136,6 +136,9 @@ _Total: 106_
 - [flutter-dev](./flutter-dev/) — Use when flutter cross-platform development — Dart, widgets, state management, platform channels,...
   `coding` `dev` `flutter` `software-engineering` `testing`
 
+- [formal-property-verification](./formal-property-verification/) — Use when code that carries logic — state machines, money, permissions, parsers, protocols — needs...
+  `formal-verification` `properties` `invariants` `state-machine` `exhaustive`
+
 - [free-dev-resources](./free-dev-resources/) — Use when recommend free-tier developer services and SaaS tools. Use when choosing free infrastruc...
   `free-tier` `saas` `cost-optimization` `developer-tools` `cloud`
 
@@ -192,6 +195,9 @@ _Total: 106_
 
 - [planetscale-patterns](./planetscale-patterns/) — Use when planetScale MySQL — branching, deploy requests, Vitess sharding, connection handling, sc...
   `coding` `patterns` `planetscale` `software-engineering` `testing`
+
+- [plant-defect-proof](./plant-defect-proof/) — Use when a test, check, or verification command is green and about to be trusted: plant a real de...
+  `verification` `testing` `planted-bug` `red-run` `negative-control`
 
 - [playwright-e2e](./playwright-e2e/) — Use when end-to-end test automation with Playwright — cross-browser testing, page objects, and CI...
   `coding` `e2e` `playwright` `software-engineering` `testing`
