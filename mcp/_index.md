@@ -2,7 +2,7 @@
 
 ## Skills in Mcp
 
-_Total: 16_
+_Total: 17_
 
 - [agent-reach](./servers/agent-reach/) — Use when universal internet scraper for AI agents. Read and search Twitter, Reddit, YouTube, GitH...
   `agent` `ai-agent` `api` `github` `mcp-server`
@@ -18,6 +18,9 @@ _Total: 16_
 
 - [github-mcp](./servers/github-mcp/) — Use when mCP server for GitHub automation. Manage repos, issues, PRs, and workflows through the M...
   `github` `mcp` `mcp-server` `model-context-protocol` `tool-integration`
+
+- [health-vietnam-mcp](./servers/health-vietnam-mcp/) — Use when querying evidence-based medical reference guides, interpreting lab results, or running W...
+  `mcp` `mcp-server` `model-context-protocol` `healthcare` `clinical-calculators`
 
 - [linear-mcp](./servers/linear-mcp/) — Use when linear Mcp. Use when working with linear mcp in mcp domain.
   `linear` `mcp` `mcp-server` `model-context-protocol` `tool-integration`

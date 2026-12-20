@@ -2,7 +2,7 @@
 
 ## Skills in Trading
 
-_Total: 27_
+_Total: 28_
 
 - [alphaear-strategy](./alphaear-strategy/) — Use when score trading setups using AlphaEar multi-factor analysis (momentum, volume, sentiment)....
   `algorithms` `alphaear` `markets` `money` `strategy`
@@ -81,6 +81,9 @@ _Total: 27_
 
 - [tushare-finance](./tushare-finance/) — Use when 获取中国金融市场数据（A股、港股、美股、基金、期货、债券）。支持220+个Tushare Pro接口：股票行情、财务报表、宏观经济指标。当用户请求股价数据、财务分析、指数行情、...
   `algorithms` `finance` `markets` `trading` `tushare`
+
+- [us-equity-day-trader](./us-equity-day-trader/) — Use when conducting systematic US-equity day trading — scan thousands of charts for ORB/MOM setup...
+  `day-trading` `us-equities` `orb` `opening-range-breakout` `catalyst`
 
 - [xauusd-asia-7c-breakout](./xauusd-asia-7c-breakout/) — Use when xAUUSD Asia 7-Candle Breakout strategy with backtest, paper trade, and real trade modes....
   `algorithms` `asia` `breakout` `markets` `money`

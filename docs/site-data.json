@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-30T00:23:34.391846+00:00",
-  "total": 1465,
+  "generated": "2026-12-20T15:03:09.783848+00:00",
+  "total": 1472,
   "categories": [
     {
       "name": "cybersecurity",
@@ -12,7 +12,7 @@
     },
     {
       "name": "development",
-      "count": 106
+      "count": 108
     },
     {
       "name": "mindset",
@@ -40,11 +40,11 @@
     },
     {
       "name": "trading",
-      "count": 27
+      "count": 28
     },
     {
       "name": "automation",
-      "count": 21
+      "count": 24
     },
     {
       "name": "operations",
@@ -55,11 +55,11 @@
       "count": 19
     },
     {
-      "name": "agents",
-      "count": 16
+      "name": "mcp",
+      "count": 17
     },
     {
-      "name": "mcp",
+      "name": "agents",
       "count": 16
     },
     {
@@ -122,12 +122,12 @@
     },
     {
       "name": "Aswath Damodaran",
-      "description": "Use when logging an owner idea decision with full trace \u2014 intake, strategic fit scores, department debate verdict, chosen option, what was NOT done, and dissent",
+      "description": "Use when evaluating a vendor, SaaS purchase, data processor, strategic partnership, or M&A target. Scores business fit, security, legal, financial exposure, and",
       "category": "other"
     },
     {
       "name": "Aswath Damodaran",
-      "description": "Use when evaluating a vendor, SaaS purchase, data processor, strategic partnership, or M&A target. Scores business fit, security, legal, financial exposure, and",
+      "description": "Use when logging an owner idea decision with full trace \u2014 intake, strategic fit scores, department debate verdict, chosen option, what was NOT done, and dissent",
       "category": "other"
     },
     {
@@ -2550,6 +2550,10 @@
       "category": "mindset"
     },
     {
+      "name": "flip-app",
+      "category": "automation"
+    },
+    {
       "name": "flowise-builder",
       "category": "automation"
     },
@@ -2568,6 +2572,10 @@
     {
       "name": "font-forensics",
       "category": "content"
+    },
+    {
+      "name": "formal-property-verification",
+      "category": "development"
     },
     {
       "name": "free-cloud-infrastructure",
@@ -2784,6 +2792,10 @@
     {
       "name": "hardening-windows-endpoint-with-cis-benchmark",
       "category": "cybersecurity"
+    },
+    {
+      "name": "health-vietnam-mcp",
+      "category": "mcp"
     },
     {
       "name": "helm-charts",
@@ -3854,6 +3866,10 @@
       "category": "cybersecurity"
     },
     {
+      "name": "krom-app",
+      "category": "automation"
+    },
+    {
       "name": "kustomize-config",
       "category": "devops"
     },
@@ -4088,6 +4104,10 @@
     {
       "name": "musk-first-principles",
       "category": "research"
+    },
+    {
+      "name": "mybca-app",
+      "category": "automation"
     },
     {
       "name": "n8n-workflows",
@@ -4952,6 +4972,10 @@
     {
       "name": "planning-agent",
       "category": "agents"
+    },
+    {
+      "name": "plant-defect-proof",
+      "category": "development"
     },
     {
       "name": "playwright-e2e",
@@ -5848,6 +5872,10 @@
     {
       "name": "unslop",
       "category": "content"
+    },
+    {
+      "name": "us-equity-day-trader",
+      "category": "trading"
     },
     {
       "name": "using-git-worktrees",
