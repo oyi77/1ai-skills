@@ -1,5 +1,6 @@
 ---
 name: autodroid-instagram-agent
+domain: automation
 description: autodroid-instagram-agent
 ---
 

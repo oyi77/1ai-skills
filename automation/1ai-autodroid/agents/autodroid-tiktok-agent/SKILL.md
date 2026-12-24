@@ -1,5 +1,6 @@
 ---
 name: autodroid-tiktok-agent
+domain: automation
 description: autodroid-tiktok-agent
 ---
 

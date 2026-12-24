@@ -1,5 +1,6 @@
 ---
 name: financial-research-agent
+domain: finance
 description: Autonomous research agent that answers any financial question across asset classes. Auto-detects the asset type and gathers relevant data, news, social sentiment, and LLM-powered analysis. Not locked to any single asset -- works with crypto, forex, stocks, and prediction markets.
 ---
 

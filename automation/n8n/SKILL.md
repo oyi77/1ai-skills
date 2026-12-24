@@ -1,5 +1,6 @@
 ---
 name: n8n
+domain: workflow
 description: n8n is a powerful workflow automation tool that can connect all your apps and services. This skill enables Vilona to create, manage, and monitor n8n workflows for BerkahKarya operations.
 ---
 

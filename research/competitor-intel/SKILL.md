@@ -1,5 +1,6 @@
 ---
 name: competitor-intel
+domain: research
 description: Automated competitor research and analysis using web search and LLM summarization.
 ---
 

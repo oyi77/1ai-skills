@@ -1,5 +1,6 @@
 ---
 name: autodroid-whatsapp-agent
+domain: automation
 description: autodroid-whatsapp-agent
 ---
 

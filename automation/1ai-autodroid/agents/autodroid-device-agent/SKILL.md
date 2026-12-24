@@ -1,5 +1,6 @@
 ---
 name: autodroid-device-agent
+domain: automation
 description: Full Android device control via ADB. Covers info, screen, power, connectivity, audio, files, apps, input, notifications, and system settings. Exposes a FastAPI server on port 8772.
 ---
 

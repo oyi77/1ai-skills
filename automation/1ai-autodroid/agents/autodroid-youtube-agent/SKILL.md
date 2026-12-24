@@ -1,5 +1,6 @@
 ---
 name: autodroid-youtube-agent
+domain: automation
 description: autodroid-youtube-agent
 ---
 

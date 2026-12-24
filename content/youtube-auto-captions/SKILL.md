@@ -1,5 +1,6 @@
 ---
 name: youtube-auto-captions
+domain: video
 description: youtube-auto-captions - YouTube 自动字幕
 ---
 

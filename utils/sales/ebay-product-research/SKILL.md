@@ -1,5 +1,6 @@
 ---
 name: ebay-product-research
+domain: ecommerce
 description: eBay Product Research - eBay 选品工具
 ---
 

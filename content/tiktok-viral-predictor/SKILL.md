@@ -1,5 +1,6 @@
 ---
 name: tiktok-viral-predictor
+domain: social-media
 description: tiktok-viral-predictor - TikTok 爆款预测
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: autodroid-shopee-agent
+domain: automation
 description: Control Shopee Indonesia app (com.shopee.id) via ADB + UIAutomation. Supports browse, search, orders, cart, login, registration, product interaction, reviews, and a FastAPI server on port 8767.
 ---
 

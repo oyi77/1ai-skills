@@ -1,5 +1,6 @@
 ---
 name: postai-automation
+domain: automation
 description: POST AI Automation
 ---
 

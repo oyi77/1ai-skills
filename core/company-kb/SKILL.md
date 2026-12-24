@@ -1,5 +1,6 @@
 ---
 name: company-kb
+domain: core
 description: Read, search, and write BerkahKarya company knowledge files. Uses ChromaDB semantic search (748 chunks indexed by BER-50) and direct file access to company-knowledge/.
 ---
 

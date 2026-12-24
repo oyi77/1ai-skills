@@ -1,5 +1,6 @@
 ---
 name: autodroid-playstore-agent
+domain: automation
 description: Robust Play Store automation via ADB. Install/uninstall apps, search, take screenshots.
 ---
 

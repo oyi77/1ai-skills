@@ -1,5 +1,6 @@
 ---
 name: tech-news-digest
+domain: news
 description: Aggregate tech news from 100+ sources, score by engagement, deduplicate, summarize via LLM, and deliver daily via Telegram.
 ---
 

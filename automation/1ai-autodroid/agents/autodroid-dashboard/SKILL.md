@@ -1,5 +1,6 @@
 ---
 name: autodroid-dashboard
+domain: automation
 description: Master orchestrator for all Android ADB agents. Manages lifecycle, health checks, and smoke tests for the entire autodroid agent suite.
 ---
 
