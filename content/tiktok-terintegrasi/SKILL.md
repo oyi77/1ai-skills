@@ -121,7 +121,7 @@ Test with sample input and generate 3 gambar TikTok videos!
 ## 🚨 PostBridge API — Critical Updates (2026-03-12)
 
 **Base URL:** `https://api.post-bridge.com/v1`  
-**API Key:** `pb_live_AT9Xm4PKaYBzAvFZYGgexi`  
+**API Key:** `${POSTBRIDGE_API_KEY}`  
 **Auth:** `Authorization: Bearer {api_key}`  
 **Rate Limit:** 10 requests/second — add `time.sleep(0.2)` between calls in batch ops
 
