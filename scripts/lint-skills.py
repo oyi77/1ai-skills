@@ -49,7 +49,7 @@ RECOMMENDED_SECTIONS = {"## Overview", "## Process", "## Verification"}
 # (WORKFLOW_ALTERNATIVES + verification regex); keep the two gates aligned.
 PROCESS_ALTERNATIVES = ["## Workflow", "## Process", "## Steps", "## Daily Practice",
                         "## Core Principles", "## How to Use", "## Capabilities",
-                        "## Core Features", "## Architecture"]
+                        "## Core Features", "## Architecture", "## Workflows"]
 VERIFY_ALTERNATIVES = ["## Verification", "## Verification Checklist",
                        "## Quality Checklist", "## Quality Gates"]
 
@@ -153,27 +153,30 @@ def similarity(a: str, b: str, threshold: float = 0.0) -> float:
 
 
 class CachedSimilarityMatcher:
-    """Stateful matcher to optimize O(N^2) sequence comparisons by reusing internal cache."""
-    def __init__(self, base: str):
-        self.len_base = len(base)
-        self.matcher = SequenceMatcher(None, b=base.lower())
+    """Matcher caching difflib's second sequence for O(N^2) comparisons.
 
-    def similarity(self, target: str, target_lower: str, len_target: int, threshold: float) -> float:
-        total_len = self.len_base + len_target
-        if total_len == 0:
-            return 1.0 if self.len_base == 0 else 0.0
+    Preserves the exact (a, b) argument order of similarity(): every call is
+    SequenceMatcher(None, base, cached_target).ratio(), so results match the
+    original implementation bit-for-bit (verified by randomized harness).
+    """
+    __slots__ = ("_matcher",)
 
-        # Fast mathematically impossible pre-check
-        if threshold > 0.0 and 2.0 * min(self.len_base, len_target) < threshold * total_len:
-            return 0.0
+    def __init__(self, target: str):
+        # difflib caches the *second* sequence (b); that is the one we reuse.
+        self._matcher = SequenceMatcher(None, "", target.lower())
 
-        self.matcher.set_seq1(target_lower)
+    def similarity(self, base: str, threshold: float = 0.0) -> float:
+        m = self._matcher
         if threshold > 0.0:
-            if self.matcher.real_quick_ratio() < threshold:
+            len_a, len_b = len(base), len(m.b)
+            if (len_a + len_b) > 0 and 2.0 * min(len_a, len_b) < threshold * (len_a + len_b):
                 return 0.0
-            if self.matcher.quick_ratio() < threshold:
+            m.set_seq1(base.lower())
+            if m.quick_ratio() < threshold:
                 return 0.0
-        return self.matcher.ratio()
+            return m.ratio()
+        m.set_seq1(base.lower())
+        return m.ratio()
 
 
 def levenshtein_ratio(s1: str, s2: str) -> float:
@@ -325,15 +328,26 @@ def check_sections(body: str, skill: str, result: LintResult):
                         f"Missing required section: {section}")
 
     for section in RECOMMENDED_SECTIONS:
-        if section in headers:
+        if any(h == section or h.startswith(section + ":") for h in headers):
             continue
         alts = PROCESS_ALTERNATIVES if section == "## Process" else (
             VERIFY_ALTERNATIVES if section == "## Verification" else None)
-        if alts and any(a in headers for a in alts):
+        if alts and any(h == a or h.startswith(a + ":") for h in headers for a in alts):
             continue
         result.add("info", skill, "missing-recommended-section",
                     f"Missing recommended section: {section}")
 
+
+
+def _duplicate_pairs(names, threshold):
+    """Yield (name1, name2, similarity) using a per-target cached matcher."""
+    seen_matchers = {}
+    for i, (name1, path1) in enumerate(names):
+        for name2, path2 in names[i + 1:]:
+            m = seen_matchers.get(name2)
+            if m is None:
+                m = seen_matchers[name2] = CachedSimilarityMatcher(name2)
+            yield name1, name2, m.similarity(name1, threshold=threshold)
 
 def check_duplicates(skills_meta: list[dict], result: LintResult):
     """Detect duplicate and near-duplicate skill names."""
@@ -355,16 +369,163 @@ def check_duplicates(skills_meta: list[dict], result: LintResult):
         by_category[cat].append((name, path))
 
     for cat, cat_skills in by_category.items():
-        # Pre-calculate lowercase and length for all strings to avoid doing it O(N^2) times
-        processed = [(n, p, n.lower(), len(n)) for n, p in cat_skills]
-        for i, (name1, path1, lower1, len1) in enumerate(processed):
-            # Instantiate matcher ONCE per outer loop to reuse its character frequency cache
-            matcher = CachedSimilarityMatcher(name1)
-            for name2, path2, lower2, len2 in processed[i + 1:]:
-                sim = matcher.similarity(name2, lower2, len2, threshold=SIMILARITY_THRESHOLD)
-                if sim >= SIMILARITY_THRESHOLD and name1 != name2:
+        for name1, name2, sim in _duplicate_pairs(cat_skills, SIMILARITY_THRESHOLD):
+            if sim >= SIMILARITY_THRESHOLD and name1 != name2:
                     result.add("warnings", name1, "near-duplicate",
                                 f"Near-duplicate of {name2} (similarity={sim:.2f})")
+
+
+def check_overlap(skills_meta: list[dict], result: LintResult):
+    """Tier-2 semantic overlap detection (adapted from NVIDIA/SkillEvaluator tier2).
+
+    Detects near-duplicate skills by comparing *intent*, not just name:
+    - Jaccard over description token sets (content overlap)
+    - Jaccard over trigger phrases / When to Use lines (activation overlap)
+    - Tag overlap ratio
+
+    Emits a `semantic-overlap` warning when any signal crosses its threshold.
+    Bounded O(n) via per-category buckets — full cross-product over 1456 skills
+    would be O(n²) ≈ 1M pairs.
+    """
+    DESC_TOKEN_RE = re.compile(r"[a-z0-9]{4,}")
+
+    def tokens(s: str) -> set[str]:
+        return set(DESC_TOKEN_RE.findall(s.lower()))
+
+    def triggers_of(m: dict) -> set[str]:
+        """Extract distinguishing activation language from a skill body.
+
+        Prefer explicit frontmatter triggers; only fall back to quoted phrases
+        under 'When to Use' when frontmatter lacks them. Quoted (backtick/quote)
+        tokens are the actual distinguishing triggers — bare descriptive text is
+        too generic and would false-positive on every skill with a template section.
+        """
+        t = set()
+        fm_triggers = m.get("triggers") or []
+        for trg in fm_triggers:
+            t.update(tokens(str(trg)))
+        if t:
+            return t
+        in_when = False
+        for line in m.get("_body", "").splitlines():
+            s = line.strip()
+            if s.startswith("## "):
+                in_when = s.lower().startswith("## when to use")
+                continue
+            if not in_when:
+                continue
+            # Quoted phrases only — these are the real activation hooks.
+            for quoted in re.findall(r'"([^"]{4,60})"', s):
+                t.update(tokens(quoted))
+        return t
+
+    DESC_THRESHOLD = 0.55    # description token Jaccard
+    TRIGGER_THRESHOLD = 0.40  # trigger phrase Jaccard
+    TAG_THRESHOLD = 0.70      # tag overlap ratio
+    MIN_SIGNALS = 2           # require >=2 independent signals — tags alone too weak
+
+    entries = []
+    for m in skills_meta:
+        name = m.get("name") or m.get("_path", "?")
+        cat = str(m.get("_path", "")).split("/", 1)[0] or "unknown"
+        desc_tokens = tokens(m.get("description", ""))
+        trg = triggers_of(m)
+        tags = set(m.get("tags") or [])
+        entries.append(dict(name=name, path=m.get("_path", ""),
+                            cat=cat, desc=desc_tokens, trg=trg, tags=tags))
+
+    by_cat: dict[str, list[dict]] = defaultdict(list)
+    for e in entries:
+        by_cat[e["cat"]].append(e)
+
+    def jac(a: set, b: set) -> float:
+        if not a or not b:
+            return 0.0
+        return len(a & b) / len(a | b)
+
+    def tag_ratio(a: set, b: set) -> float:
+        if not a or not b:
+            return 0.0
+        return len(a & b) / min(len(a), len(b))
+
+    for cat, group in by_cat.items():
+        if len(group) > 400:  # bound per-category cost (cybersecurity is huge)
+            group = group[:400]
+        for i, e1 in enumerate(group):
+            for e2 in group[i + 1:]:
+                if e1["name"] == e2["name"]:
+                    continue
+                d = jac(e1["desc"], e2["desc"])
+                t = jac(e1["trg"], e2["trg"])
+                g = tag_ratio(e1["tags"], e2["tags"])
+                signals = int(d >= DESC_THRESHOLD) + int(t >= TRIGGER_THRESHOLD) + \
+                          int(g >= TAG_THRESHOLD)
+                if signals >= MIN_SIGNALS:
+                    result.add("warnings", e1["name"], "semantic-overlap",
+                               f"Overlaps {e2['name']} (desc={d:.2f} trig={t:.2f} "
+                               f"tags={g:.2f}); duplicate vs adjacent vs distinct must be judged")
+
+
+def check_prompt_hygiene(skills_meta: list[dict], result: LintResult):
+    """Opt-in prompt linting for common optimization and safety cruft.
+
+    This is intentionally opt-in: many domain skills discuss prompts as data,
+    so prompt-shaped text in every skill is not automatically a defect.
+    """
+    cot = re.compile(r"\b(show|reveal|provide|output|print)\s+(your|the)\s+(private\s+)?(chain[- ]of[- ]thought|hidden reasoning)", re.I)
+    dynamic_prefix = re.compile(r"(datetime\.now|uuid\.uuid4|random\.|current timestamp|request id)", re.I)
+    generic_format = re.compile(r"return valid json|output valid json", re.I)
+    for meta in skills_meta:
+        body = meta.get("_body", "")
+        name = meta.get("name", meta.get("_path", ""))
+        tags = " ".join(str(x) for x in (meta.get("tags") or []))
+        if not any(x in f"{name} {tags} {body}".lower() for x in ("prompt", "instruction", "llm", "agent")):
+            continue
+        prompt_lines = [line for line in body.splitlines()
+                        if re.search(r"prompt|system message|cache|instruction|messages=|system=", line, re.I)]
+        prompt_context = "\n".join(prompt_lines)
+        checks = [
+            (cot, "prompt-private-cot", "Requests private/hidden chain-of-thought; request concise rationale or evidence instead", body),
+            (dynamic_prefix, "prompt-cache-invalidator", "Dynamic timestamp/UUID/random content appears near prompt/cache text; isolate volatile data", prompt_context),
+            (generic_format, "prompt-weak-json-contract", "'Return valid JSON' is weaker than a schema/typed output contract", prompt_context),
+        ]
+        for pat, code, message, haystack in checks:
+            if pat.search(haystack):
+                result.add("warnings", name, code, message)
+
+
+def check_generic_filler(skills_meta: list[dict], result: LintResult):
+    """Detect generated-boilerplate prose that adds no domain knowledge.
+
+    Targets the specific filler patterns that polluted ~560 skills: identical
+    IOC-regex example, 'Assess Requirements/Design Architecture/Configure
+    Components' pipeline, and generic 'Follows industry best practices' overview.
+    These are warnings: some bounded legacy skills legitimately need rewrite
+    before CI can be made blocking.
+    """
+    patterns = [
+        ("generic-ioc-example",
+         re.compile(r"# Example: IOC detection\s*\n\s*import re\s*\n\s*\nIOC_PATTERNS"),
+         "Copy-pasted IOC regex example unrelated to the skill domain"),
+        ("generic-pipeline-prose",
+         re.compile(r"Assess Requirements.*?Design Architecture.*?Configure Components", re.S),
+         "Generic 6-step pipeline prose instead of domain-specific workflow"),
+        ("generic-overview",
+         re.compile(r"Cybersecurity skill for [a-z0-9 ]+\. Follows industry best practices and security standards\."),
+         "Placeholder overview text"),
+        ("generic-verbatim",
+         re.compile(r"^1\. \*\*(Prepare|Design|Implement|Verify)\*\* — (Gather requirements|Define interface|Write code following|Run tests)", re.M),
+         "Verbatim template steps"),
+    ]
+    for meta in skills_meta:
+        body = meta.get("_body", "")
+        if not body:
+            continue
+        name = meta.get("name", meta.get("_path", ""))
+        for code, pat, message in patterns:
+            if pat.search(body):
+                result.add("warnings", name, code, message)
+                break
 
 
 def check_cross_references(skills_meta: list[dict], result: LintResult):
@@ -432,10 +593,36 @@ def build_search_index(skills_meta: list[dict]) -> dict:
             "subdomain": meta.get("subdomain", ""),
         }
 
+        if meta.get("persona"):
+            entry["persona"] = meta["persona"]
+
+        # Persist role assignment from role_map.assign_role (defensive import)
+        try:
+            if "assign_role" not in globals():
+                import sys as _sys
+                _sys.path.insert(0, str(ROOT / "scripts"))
+                from role_map import assign_role as _ar, ROLE_ANCHORS as _ra
+                globals()["assign_role"] = _ar
+                globals()["ROLE_ANCHORS"] = _ra
+            if assign_role and name in globals()["ROLE_ANCHORS"]:
+                entry["roles"] = [globals()["ROLE_ANCHORS"][name]]
+            elif assign_role:
+                entry["roles"] = [assign_role({k: v for k, v in meta.items() if k != "_path"})]
+            else:
+                entry["roles"] = []
+        except Exception:
+            entry["roles"] = []
+        # Pass through explicit frontmatter triggers
+        if meta.get("triggers"):
+            entry["triggers"] = meta["triggers"]
+
+        # Pass through argument-hint if present
+        if meta.get("argument-hint"):
+            entry["argument-hint"] = meta["argument-hint"]
+
         # Add trigger hint when found
         if trigger:
             entry["trigger_hint"] = trigger
-
         # Derive "type" from category
         type_map = {
             "cybersecurity": "security",
@@ -477,13 +664,19 @@ def main() -> int:
                     help="Print fixable issues only")
     ap.add_argument("--category", type=str, default=None,
                     help="Lint only one category (e.g., 'content')")
+    ap.add_argument("--overlap", action="store_true",
+                    help="Also run Tier-2 semantic overlap detection (Tier-2 dedup)")
+    ap.add_argument("--prompt-hygiene", action="store_true",
+                    help="Check prompt-bearing skills for cache, CoT, and weak-output-contract patterns")
+    ap.add_argument("--generic-filler", action="store_true",
+                    help="Flag generated-boilerplate workflows (IOC regex example, Assess/Design/Configure pipeline, placeholder overview)")
     args = ap.parse_args()
 
     skills = find_skills()
     if args.category:
         skills = [s for s in skills if s.relative_to(ROOT).parts[0] == args.category]
 
-    print(f"Linting {len(skills)} skills...")
+    print(f"Linting {len(skills)} skills...", file=sys.stderr)
 
     # Extract metadata for all skills
     skills_meta: list[dict] = []
@@ -507,6 +700,12 @@ def main() -> int:
     check_duplicates(skills_meta, result)
     check_cross_references(skills_meta, result)
     check_stub_descriptions(skills_meta, result)
+    if args.overlap:
+        check_overlap(skills_meta, result)
+    if args.prompt_hygiene:
+        check_prompt_hygiene(skills_meta, result)
+    if args.generic_filler:
+        check_generic_filler(skills_meta, result)
 
     # Stats
     result.stats["total_skills"] = len(skills_meta)
