@@ -234,7 +234,7 @@ For skill issues: Open issue at BerkahKarya or contact Veris directly.
 ## 🚨 PostBridge API — Critical Updates (2026-03-12)
 
 **Base URL:** `https://api.post-bridge.com/v1`  
-**API Key:** `***REMOVED***`  
+**API Key:** `${POSTBRIDGE_API_KEY}`  
 **Auth:** `Authorization: Bearer {api_key}`  
 **Rate Limit:** 10 requests/second — add `time.sleep(0.2)` between calls in batch ops
 
@@ -263,7 +263,7 @@ For skill issues: Open issue at BerkahKarya or contact Veris directly.
 ```python
 import requests, time
 
-API_KEY = "***REMOVED***"
+API_KEY = "${POSTBRIDGE_API_KEY}"
 BASE_URL = "https://api.post-bridge.com/v1"
 HEADERS = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
 
