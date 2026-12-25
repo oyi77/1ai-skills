@@ -1,6 +1,7 @@
 ---
-name: content-validation-workflow
-description: Content Workflow: Generate Sample → Human Review → Batch Production
+name: content-validation-workflow-alt
+domain: content
+description: "Content Workflow: Generate Sample → Human Review → Batch Production"
 ---
 
 # Content Workflow: Generate Sample → Human Review → Batch Production

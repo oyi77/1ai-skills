@@ -1,6 +1,7 @@
 ---
-name: kb
-description: Purpose: Read, search, and write files in company-knowledge/ with ChromaDB semantic search.
+name: kb-alt
+domain: core
+description: "Purpose: Read, search, and write files in company-knowledge/ with ChromaDB semantic search."
 ---
 
 # KB — BerkahKarya Knowledge Base Skill

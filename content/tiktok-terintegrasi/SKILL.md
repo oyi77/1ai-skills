@@ -1,6 +1,7 @@
 ---
 name: tiktok-terintegrasi
-description: r = requests.post(f"{BASE_URL}/media/create-upload-url", headers=HEADERS, json={"name": "video.mp4", "mime_type": "video/mp4", "size_bytes": size}) media_id, upload_url = r.json()["media_id"], r.json()["upload_url"] requests.put(upload_url, data=open(path,"rb"), headers={"Content-Type":…
+domain: social-media
+description: "r = requests.post(f\"{BASE_URL}/media/create-upload-url\", headers=HEADERS, json={\"name\": \"video.mp4\", \"mime_type\": \"video/mp4\", \"size_bytes\": size}) media_id, upload_url = r.json()[\"media_id\"], r.json()[\"upload_url\"] requests.put(upload_url, data=open(path,\"rb\"), headers={\"Content-Type\":…"
 ---
 
 Tiktok Content Suite - Final Status

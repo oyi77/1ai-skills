@@ -1,6 +1,7 @@
 ---
 name: autodroid-flow-agent
-description: - Platform: Google Flow (web app in Chrome) - Model: Veo 3.1 (Google's best video model) - Free tier: 100 credits on signup + 50 daily credits - Port: 8774 - Output: MP4 video pulled to ~/.openclaw/workspace/downloads/
+domain: automation
+description: "- Platform: Google Flow (web app in Chrome) - Model: Veo 3.1 (Google's best video model) - Free tier: 100 credits on signup + 50 daily credits - Port: 8774 - Output: MP4 video pulled to ~/.openclaw/workspace/downloads/"
 ---
 
 # autodroid-flow-agent

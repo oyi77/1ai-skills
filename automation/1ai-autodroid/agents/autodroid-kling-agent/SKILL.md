@@ -1,6 +1,7 @@
 ---
 name: autodroid-kling-agent
-description: Android automation agent for Kling AI: AI Image&Video (Kling 3.0) — generates videos via ADB UIAutomation without root.
+domain: automation
+description: "Android automation agent for Kling AI: AI Image&Video (Kling 3.0) — generates videos via ADB UIAutomation without root."
 ---
 
 # autodroid-kling-agent

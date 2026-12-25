@@ -1,6 +1,7 @@
 ---
 name: ai-interceptor
-description: AI Interceptor is a hook-based middleware that sits between your automation code and AI providers. It runs configurable PRE / POST / ERROR hooks around every AI call:
+domain: automation
+description: "AI Interceptor is a hook-based middleware that sits between your automation code and AI providers. It runs configurable PRE / POST / ERROR hooks around every AI call:"
 ---
 
 # AI Interceptor — Universal AI Middleware

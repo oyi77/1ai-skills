@@ -1,6 +1,7 @@
 ---
 name: autodroid-grok-agent
-description: | Property | Value | |----------|-------| | Port | 8773 | | Package | ai.x.grok | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Account | favstore649@gmail.com | | Status | ✅ Production Ready |
+domain: automation
+description: "| Property | Value | |----------|-------| | Port | 8773 | | Package | ai.x.grok | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Account | favstore649@gmail.com | | Status | ✅ Production Ready |"
 ---
 
 # AutoDroid Grok Agent

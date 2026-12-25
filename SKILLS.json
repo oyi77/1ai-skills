@@ -1,11 +1,11 @@
 {
-  "total_skills": 1489,
+  "total_skills": 1498,
   "category_count": 20,
   "categories": {
     "agents": 16,
-    "automation": 34,
-    "content": 119,
-    "core": 54,
+    "automation": 40,
+    "content": 121,
+    "core": 55,
     "corporate": 14,
     "cybersecurity": 810,
     "data": 8,
@@ -431,6 +431,20 @@
       "type": "automation"
     },
     {
+      "name": "ai-interceptor",
+      "category": "automation",
+      "description": "AI Interceptor is a hook-based middleware that sits between your automation code and AI providers. It runs configurable PRE / POST / ERROR hooks around every AI call:",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "autodroid-dashboard",
       "category": "automation",
       "description": "Master orchestrator for all Android ADB agents. Manages lifecycle, health checks, and smoke tests for the entire autodroid agent suite.",
@@ -459,9 +473,79 @@
       "type": "automation"
     },
     {
+      "name": "autodroid-flow-agent",
+      "category": "automation",
+      "description": "- Platform: Google Flow (web app in Chrome) - Model: Veo 3.1 (Google's best video model) - Free tier: 100 credits on signup + 50 daily credits - Port: 8774 - Output: MP4 video pulled to ~/.openclaw/workspace/downloads/",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-gemini-agent",
+      "category": "automation",
+      "description": "| Property | Value | |----------|-------| | Port | 8765 | | Package | com.google.android.apps.bard | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Status | ✅ Production Ready — FULLY TESTED |",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-grok-agent",
+      "category": "automation",
+      "description": "| Property | Value | |----------|-------| | Port | 8773 | | Package | ai.x.grok | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Account | favstore649@gmail.com | | Status | ✅ Production Ready |",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "autodroid-instagram-agent",
       "category": "automation",
       "description": "autodroid-instagram-agent",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-kling-agent",
+      "category": "automation",
+      "description": "Android automation agent for Kling AI: AI Image&Video (Kling 3.0) — generates videos via ADB UIAutomation without root.",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-pixverse-agent",
+      "category": "automation",
+      "description": "Automates PixVerse app (com.pixverse.app) on Android via ADB UIAutomation. Follows the same pattern as Gemini/Grok agents in this automation suite. Device: Redmi 2409BRN2CY, Android 14, 720×1640 ADB Serial: SGZTONV4OBL74TJZ Port: 8775 Free tier: ~5 videos/day, no watermark",
       "domain": "automation",
       "tags": [],
       "version": "",
@@ -1796,6 +1880,20 @@
       "subdomain": "content-creation",
       "roles": [
         "content-creator"
+      ],
+      "type": "content"
+    },
+    {
+      "name": "content-validation-workflow-alt",
+      "category": "content",
+      "description": "Content Workflow: Generate Sample → Human Review → Batch Production",
+      "domain": "content",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
       ],
       "type": "content"
     },
@@ -3470,6 +3568,20 @@
       "type": "content"
     },
     {
+      "name": "tiktok-terintegrasi",
+      "category": "content",
+      "description": "r = requests.post(f\"{BASE_URL}/media/create-upload-url\", headers=HEADERS, json={\"name\": \"video.mp4\", \"mime_type\": \"video/mp4\", \"size_bytes\": size}) media_id, upload_url = r.json()[\"media_id\"], r.json()[\"upload_url\"] requests.put(upload_url, data=open(path,\"rb\"), headers={\"Content-Type\":…",
+      "domain": "social-media",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "social-media"
+    },
+    {
       "name": "tiktok-viral-predictor",
       "category": "content",
       "description": "tiktok-viral-predictor - TikTok 爆款预测",
@@ -4703,6 +4815,20 @@
       "subdomain": "core-platform",
       "roles": [
         "ai-ml-engineer"
+      ],
+      "type": "core"
+    },
+    {
+      "name": "kb-alt",
+      "category": "core",
+      "description": "Purpose: Read, search, and write files in company-knowledge/ with ChromaDB semantic search.",
+      "domain": "core",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
       ],
       "type": "core"
     },

@@ -1,6 +1,7 @@
 ---
 name: autodroid-pixverse-agent
-description: Automates PixVerse app (com.pixverse.app) on Android via ADB UIAutomation. Follows the same pattern as Gemini/Grok agents in this automation suite. Device: Redmi 2409BRN2CY, Android 14, 720×1640 ADB Serial: SGZTONV4OBL74TJZ Port: 8775 Free tier: ~5 videos/day, no watermark
+domain: automation
+description: "Automates PixVerse app (com.pixverse.app) on Android via ADB UIAutomation. Follows the same pattern as Gemini/Grok agents in this automation suite. Device: Redmi 2409BRN2CY, Android 14, 720×1640 ADB Serial: SGZTONV4OBL74TJZ Port: 8775 Free tier: ~5 videos/day, no watermark"
 ---
 
 # PixVerse Android Automation Agent

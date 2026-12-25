@@ -1,6 +1,7 @@
 ---
 name: autodroid-gemini-agent
-description: | Property | Value | |----------|-------| | Port | 8765 | | Package | com.google.android.apps.bard | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Status | ✅ Production Ready — FULLY TESTED |
+domain: automation
+description: "| Property | Value | |----------|-------| | Port | 8765 | | Package | com.google.android.apps.bard | | Device | Redmi 2409BRN2CY (Android 14, 720x1640) | | Status | ✅ Production Ready — FULLY TESTED |"
 ---
 
 # AutoDroid Gemini Agent
