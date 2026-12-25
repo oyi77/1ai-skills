@@ -1,5 +1,5 @@
 ---
-name: postai-automation
+name: postai-automation-alt
 domain: automation
 description: POST AI Automation
 ---
