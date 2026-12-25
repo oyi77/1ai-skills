@@ -1,11 +1,11 @@
 {
-  "total_skills": 1471,
+  "total_skills": 1489,
   "category_count": 20,
   "categories": {
     "agents": 16,
-    "automation": 24,
-    "content": 116,
-    "core": 53,
+    "automation": 34,
+    "content": 119,
+    "core": 54,
     "corporate": 14,
     "cybersecurity": 810,
     "data": 8,
@@ -13,13 +13,13 @@
     "devops": 32,
     "financial": 19,
     "integrations": 29,
-    "marketing": 46,
+    "marketing": 47,
     "mcp": 16,
     "meta": 14,
     "mindset": 55,
     "operations": 20,
     "productivity": 10,
-    "research": 38,
+    "research": 41,
     "sales": 15,
     "trading": 28
   },
@@ -396,6 +396,20 @@
       "type": "agents"
     },
     {
+      "name": "agent-memory",
+      "category": "automation",
+      "description": "Persistent memory system for AI agents. Remember facts, learn from experience, and track entities across sessions.",
+      "domain": "memory",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "memory"
+    },
+    {
       "name": "agent-reach-channels",
       "category": "automation",
       "description": "Use when multi-platform e-commerce and messaging channel extraction (Shopee, TikTok Shop, WeChat)",
@@ -413,6 +427,118 @@
       "subdomain": "workflow-automation",
       "roles": [
         "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-dashboard",
+      "category": "automation",
+      "description": "Master orchestrator for all Android ADB agents. Manages lifecycle, health checks, and smoke tests for the entire autodroid agent suite.",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-device-agent",
+      "category": "automation",
+      "description": "Full Android device control via ADB. Covers info, screen, power, connectivity, audio, files, apps, input, notifications, and system settings. Exposes a FastAPI server on port 8772.",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-instagram-agent",
+      "category": "automation",
+      "description": "autodroid-instagram-agent",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-playstore-agent",
+      "category": "automation",
+      "description": "Robust Play Store automation via ADB. Install/uninstall apps, search, take screenshots.",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-shopee-agent",
+      "category": "automation",
+      "description": "Control Shopee Indonesia app (com.shopee.id) via ADB + UIAutomation. Supports browse, search, orders, cart, login, registration, product interaction, reviews, and a FastAPI server on port 8767.",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-tiktok-agent",
+      "category": "automation",
+      "description": "autodroid-tiktok-agent",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-whatsapp-agent",
+      "category": "automation",
+      "description": "autodroid-whatsapp-agent",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "autodroid-youtube-agent",
+      "category": "automation",
+      "description": "autodroid-youtube-agent",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
       ],
       "type": "automation"
     },
@@ -485,6 +611,31 @@
       "type": "automation"
     },
     {
+      "name": "flip-app",
+      "category": "automation",
+      "description": "Operate the Flip Android app (id.flip, Indonesian money-transfer app) over adb — read transaction history and detail screens as payment evidence, navigate transfer/top-up flows, and map screens safely. Use when verifying a Flip disbursement, checking Flip transaction status, reading Flip mutasi/history, or preparing a Flip transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "device-control",
+        "flip",
+        "fintech",
+        "indonesia",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "flowise-builder",
       "category": "automation",
       "description": "Use when flowise visual LLM workflow builder — drag-drop chatflows, API endpoints, document loaders, tools. Use when working with flowise builder.",
@@ -543,6 +694,33 @@
       "version": "1.0.0",
       "author": "oyi77",
       "subdomain": "workflow-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "krom-app",
+      "category": "automation",
+      "description": "Operate the Krom Android app (com.krom.android, Krom bank app) over adb — read Riwayat Transaksi (mutasi) and Detail Transaksi as payment evidence, navigate transfer/topup menus, and detect logged-out state. Use when verifying a bank transfer landed in Krom, checking Krom mutasi, or preparing a Krom transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "bank",
+        "device-control",
+        "fintech",
+        "indonesia",
+        "krom",
+        "mutasi",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
       "roles": [
         "devops-sre-engineer"
       ],
@@ -610,6 +788,47 @@
       "type": "automation"
     },
     {
+      "name": "mybca-app",
+      "category": "automation",
+      "description": "Operate the myBCA Android app (com.bca.mybca.omni.android, BCA bank app) over adb — read mutasi (Account Transactions) and Activity history as payment evidence, navigate transfer/payment menus, and detect session expiry. Use when verifying a bank transfer landed in BCA, checking BCA mutasi, or preparing a BCA transfer. Read-only by default; money movement only on explicit owner authorization.",
+      "domain": "automation",
+      "tags": [
+        "adb",
+        "android",
+        "automation",
+        "bank",
+        "bca",
+        "device-control",
+        "fintech",
+        "indonesia",
+        "mutasi",
+        "payments",
+        "p2p",
+        "uiautomator"
+      ],
+      "version": "1.0.0",
+      "author": "oyi77",
+      "subdomain": "device-automation",
+      "roles": [
+        "devops-sre-engineer"
+      ],
+      "type": "automation"
+    },
+    {
+      "name": "n8n",
+      "category": "automation",
+      "description": "n8n is a powerful workflow automation tool that can connect all your apps and services. This skill enables Vilona to create, manage, and monitor n8n workflows for BerkahKarya operations.",
+      "domain": "workflow",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "workflow"
+    },
+    {
       "name": "n8n-workflows",
       "category": "automation",
       "description": "Use when n8n workflow automation — nodes, triggers, expressions, credentials, webhooks, error handling. Use when working with n8n workflows.",
@@ -643,9 +862,11 @@
         "ocr",
         "phonefarm",
         "phone",
-        "uiautomator"
+        "tailscale",
+        "uiautomator",
+        "wireless-debugging"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "oyi77",
       "subdomain": "device-automation",
       "roles": [
@@ -2737,6 +2958,20 @@
       "type": "content"
     },
     {
+      "name": "postai-automation-alt",
+      "category": "content",
+      "description": "POST AI Automation",
+      "domain": "automation",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "automation"
+    },
+    {
       "name": "postcss-plugins",
       "category": "content",
       "description": "Use when postCSS plugin ecosystem — Autoprefixer, cssnano, nesting, custom plugins, preset configuration.",
@@ -3235,6 +3470,20 @@
       "type": "content"
     },
     {
+      "name": "tiktok-viral-predictor",
+      "category": "content",
+      "description": "tiktok-viral-predictor - TikTok 爆款预测",
+      "domain": "social-media",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "social-media"
+    },
+    {
       "name": "ui-critique",
       "category": "content",
       "description": "Use when structured UI review — visual hierarchy, consistency, accessibility, and actionable improvement feedback.",
@@ -3717,6 +3966,20 @@
       "type": "content"
     },
     {
+      "name": "youtube-auto-captions",
+      "category": "content",
+      "description": "youtube-auto-captions - YouTube 自动字幕",
+      "domain": "video",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "video"
+    },
+    {
       "name": "adhd",
       "category": "core",
       "description": "Use when parallel divergent ideation for agents — spawns N isolated reasoning branches under different cognitive frames, then scores, clusters, prunes traps, and deepens survivors. Use for open-ended design, architecture, naming, API surface decisions, fuzzy debugging, and brainstorming. Skip for syntax lookups or bugs with known root cause.",
@@ -4109,6 +4372,20 @@
       "subdomain": "core-platform",
       "roles": [
         "ai-ml-engineer"
+      ],
+      "type": "core"
+    },
+    {
+      "name": "company-kb-alt",
+      "category": "core",
+      "description": "Read, search, and write BerkahKarya company knowledge files. Uses ChromaDB semantic search (748 chunks indexed by BER-50) and direct file access to company-knowledge/.",
+      "domain": "core",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
       ],
       "type": "core"
     },
@@ -28210,6 +28487,20 @@
       "type": "marketing"
     },
     {
+      "name": "ebay-product-research",
+      "category": "marketing",
+      "description": "eBay Product Research - eBay 选品工具",
+      "domain": "ecommerce",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "ecommerce"
+    },
+    {
       "name": "ecommerce-seo",
       "category": "marketing",
       "description": "Use when optimizing e-commerce stores for search engines. Focus on faceted navigation, product schema, variant canonicalization, and crawl budget management for large catalogs.",
@@ -31424,6 +31715,20 @@
       "type": "research"
     },
     {
+      "name": "competitor-intel",
+      "category": "research",
+      "description": "Automated competitor research and analysis using web search and LLM summarization.",
+      "domain": "research",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "research"
+    },
+    {
       "name": "continuous-learning",
       "category": "research",
       "description": "Use when transform session insights into actionable skills with confidence-weighted scoring — captures patterns, analyzes outcomes, and integrates learnings to improve agent performance. Use when working with continuous learning.",
@@ -31529,6 +31834,20 @@
         "research-analyst"
       ],
       "type": "research"
+    },
+    {
+      "name": "financial-research-agent",
+      "category": "research",
+      "description": "Autonomous research agent that answers any financial question across asset classes. Auto-detects the asset type and gathers relevant data, news, social sentiment, and LLM-powered analysis. Not locked to any single asset -- works with crypto, forex, stocks, and prediction markets.",
+      "domain": "finance",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "finance"
     },
     {
       "name": "gate-exchange-newcoin",
@@ -32142,6 +32461,20 @@
         "research-analyst"
       ],
       "type": "research"
+    },
+    {
+      "name": "tech-news-digest",
+      "category": "research",
+      "description": "Aggregate tech news from 100+ sources, score by engagement, deduplicate, summarize via LLM, and deliver daily via Telegram.",
+      "domain": "news",
+      "tags": [],
+      "version": "",
+      "author": "",
+      "subdomain": "",
+      "roles": [
+        "software-engineer"
+      ],
+      "type": "news"
     },
     {
       "name": "trendradar",
